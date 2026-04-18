@@ -6,23 +6,91 @@
     <meta name="page-id" content="page-home">
     <meta name="page-slug" content="/">
     <title>Language Chinese</title>
+    <link rel="stylesheet" href="assets/css/main.css">
   </head>
   <body>
-    <main>
-      <h1>Language Chinese</h1>
-      <p>An open Chinese-learning project for English speakers, with strong support for technical and AI-related learning goals.</p>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="start-here/">Start Here</a></li>
-          <li><a href="learn-by-skill/">Learn by Skill</a></li>
-          <li><a href="learn-by-goal/">Learn by Goal</a></li>
-          <li><a href="study-plans/">Study Plans</a></li>
-          <li><a href="flashcards/">Flashcards</a></li>
-          <li><a href="references/">References</a></li>
-          <li><a href="evaluation/">Evaluation</a></li>
-          <li><a href="about-contribute/">About / Contribute</a></li>
-        </ul>
-      </nav>
+    <main class="site-shell">
+      <header class="site-header">
+        <a class="site-brand" href="./">Language Chinese<small>开放中文学习 · Open self-study Chinese</small></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="start-here/">Start Here</a>
+          <a href="learn-by-skill/">Skills</a>
+          <a href="learn-by-goal/">Goals</a>
+          <a href="study-plans/">Study Plans</a>
+          <a href="references/">References</a>
+          <a href="evaluation/">Checks</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="eyebrow">Beginner-first handbook</span>
+        <h1>Build practical Chinese step by step.</h1>
+        <p>Language Chinese is an open, GitHub Pages-friendly study site for English speakers. Use it like a guided handbook: start with pronunciation and survival basics, follow a skill path or a goal path, and keep reviewing with study plans, flashcards, and self-checks.</p>
+        <div class="button-row">
+          <a class="button" href="start-here/">Start the beginner route</a>
+          <a class="button secondary" href="learn-by-goal/">Choose a learning goal</a>
+        </div>
+        <div class="stats" aria-label="Project highlights">
+          <div class="stat"><strong>4 core skills</strong><span class="muted">Listening, reading, writing, speaking</span></div>
+          <div class="stat"><strong>2 goal routes</strong><span class="muted">General Chinese and optional tech overlay</span></div>
+          <div class="stat"><strong>Open study tools</strong><span class="muted">References, review plans, and evaluations</span></div>
+        </div>
+      </section>
+
+      <section class="section grid" aria-label="Main site areas">
+        <article class="card">
+          <h2>Start with structure</h2>
+          <p class="muted">If you are new, begin with tones, pinyin, and the first two-week starter plan.</p>
+          <p><a href="start-here/">Open Start Here</a></p>
+        </article>
+        <article class="card">
+          <h2>Learn by skill</h2>
+          <p class="muted">Choose the skill that feels weakest and get focused practice.</p>
+          <p><a href="learn-by-skill/">Browse skills</a></p>
+        </article>
+        <article class="card">
+          <h2>Learn by goal</h2>
+          <p class="muted">Follow a general everyday path or add technical Chinese later.</p>
+          <p><a href="learn-by-goal/">Browse goals</a></p>
+        </article>
+        <article class="card">
+          <h2>Stay consistent</h2>
+          <p class="muted">Use plans, flashcards, and milestone checks to keep momentum.</p>
+          <p><a href="study-plans/">See study plans</a></p>
+        </article>
+      </section>
+
+      <section class="section two-column">
+        <article class="panel">
+          <h2 class="section-title">Recommended first week</h2>
+          <ol class="list-clean">
+            <li><a href="references/pinyin-and-tone-basics.html">Learn pinyin and tone basics</a></li>
+            <li><a href="references/pronunciation-guide.html">Review pronunciation guidance</a></li>
+            <li><a href="learn-by-skill/listening/greetings-and-introductions.html">Listen to greetings and introductions</a></li>
+            <li><a href="learn-by-skill/speaking/pronunciation-tones-and-basic-self-introduction.html">Practice saying your own introduction</a></li>
+            <li><a href="evaluation/entry-self-check.html">Use the entry self-check</a></li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h2 class="section-title">Design principles</h2>
+          <ul class="list-clean">
+            <li>General Chinese first, then optional technical vocabulary.</li>
+            <li>Short, reusable study sessions for self-learners.</li>
+            <li>Open licensing and contribution-friendly structure.</li>
+            <li>Pages designed to work cleanly on GitHub Pages.</li>
+          </ul>
+          <div class="tag-row" aria-label="Project tags">
+            <span class="tag">Beginner-friendly</span>
+            <span class="tag">Open content</span>
+            <span class="tag">Printable pathways</span>
+            <span class="tag">Tech overlay optional</span>
+          </div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>Need the project context or licensing model? Visit <a href="about-contribute/">About / Contribute</a>.</p>
+      </footer>
     </main>
   </body>
 </html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">Simple self-introduction flow diagram</title>
+  <desc id="desc">A beginner conversation flow showing hello, name introduction, and nice to meet you.</desc>
+  <rect width="960" height="320" rx="24" fill="#ffffff"/>
+  <rect x="18" y="18" width="924" height="284" rx="20" fill="#f8fbff" stroke="#d7deee"/>
+  <text x="42" y="56" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif" font-weight="700">First Self-Introduction Flow</text>
+  <text x="42" y="82" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">Use this tiny script as a reusable speaking pattern.</text>
+  <g transform="translate(40 116)">
+    <rect width="230" height="130" rx="18" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="20" y="34" fill="#1d4ed8" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">1. Say hello</text>
+    <text x="20" y="72" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">你好</text>
+    <text x="20" y="98" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">nǐ hǎo · hello</text>
+  </g>
+  <path d="M282 182 L352 182" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="352,182 334,172 334,192" fill="#94a3b8"/>
+  <g transform="translate(362 116)">
+    <rect width="230" height="130" rx="18" fill="#effdf7" stroke="#a7f3d0"/>
+    <text x="20" y="34" fill="#0f766e" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">2. Say your name</text>
+    <text x="20" y="72" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">我叫 Alex</text>
+    <text x="20" y="98" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">wǒ jiào Alex · my name is Alex</text>
+  </g>
+  <path d="M604 182 L674 182" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="674,182 656,172 656,192" fill="#94a3b8"/>
+  <g transform="translate(684 116)">
+    <rect width="230" height="130" rx="18" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="20" y="34" fill="#c2410c" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">3. Add a polite close</text>
+    <text x="20" y="72" fill="#0f172a" font-size="24" font-family="Inter, Arial, sans-serif">很高兴认识你</text>
+    <text x="20" y="98" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">hěn gāoxìng rènshi nǐ · nice to meet you</text>
+  </g>
+</svg>

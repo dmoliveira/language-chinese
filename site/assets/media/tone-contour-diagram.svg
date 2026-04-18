@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+  <title id="title">Mandarin tone contour diagram</title>
+  <desc id="desc">A simple four-tone and neutral tone contour chart for beginner Mandarin pronunciation.</desc>
+  <rect width="840" height="360" rx="24" fill="#ffffff"/>
+  <rect x="18" y="18" width="804" height="324" rx="20" fill="#f8fbff" stroke="#d7deee"/>
+  <text x="44" y="56" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif" font-weight="700">Mandarin Tone Contours</text>
+  <text x="44" y="82" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">Use the shape, not just the number: high-flat, rising, dip-rise, falling, and light neutral.</text>
+  <g transform="translate(48 112)">
+    <g>
+      <rect width="140" height="190" rx="18" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="18" y="30" fill="#1d4ed8" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">First tone</text>
+      <text x="18" y="54" fill="#334155" font-size="15" font-family="Inter, Arial, sans-serif">High and level</text>
+      <path d="M24 126 L116 126" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+      <text x="18" y="164" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">mā</text>
+      <text x="18" y="186" fill="#52607a" font-size="14" font-family="Inter, Arial, sans-serif">Keep it steady.</text>
+    </g>
+    <g transform="translate(158 0)">
+      <rect width="140" height="190" rx="18" fill="#effdf7" stroke="#a7f3d0"/>
+      <text x="18" y="30" fill="#0f766e" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Second tone</text>
+      <text x="18" y="54" fill="#334155" font-size="15" font-family="Inter, Arial, sans-serif">Rise upward</text>
+      <path d="M24 146 L116 104" fill="none" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+      <text x="18" y="164" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">má</text>
+      <text x="18" y="186" fill="#52607a" font-size="14" font-family="Inter, Arial, sans-serif">Like a question rise.</text>
+    </g>
+    <g transform="translate(316 0)">
+      <rect width="140" height="190" rx="18" fill="#fff7ed" stroke="#fed7aa"/>
+      <text x="18" y="30" fill="#c2410c" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Third tone</text>
+      <text x="18" y="54" fill="#334155" font-size="15" font-family="Inter, Arial, sans-serif">Dip, then rise</text>
+      <path d="M24 110 C48 144, 84 162, 116 116" fill="none" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
+      <text x="18" y="164" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">mǎ</text>
+      <text x="18" y="186" fill="#52607a" font-size="14" font-family="Inter, Arial, sans-serif">Often shortened in flow.</text>
+    </g>
+    <g transform="translate(474 0)">
+      <rect width="140" height="190" rx="18" fill="#fef2f2" stroke="#fecaca"/>
+      <text x="18" y="30" fill="#b91c1c" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Fourth tone</text>
+      <text x="18" y="54" fill="#334155" font-size="15" font-family="Inter, Arial, sans-serif">Fall strongly</text>
+      <path d="M24 96 L116 146" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+      <text x="18" y="164" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">mà</text>
+      <text x="18" y="186" fill="#52607a" font-size="14" font-family="Inter, Arial, sans-serif">Firm and short.</text>
+    </g>
+    <g transform="translate(632 0)">
+      <rect width="120" height="190" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="18" y="30" fill="#475569" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Neutral</text>
+      <text x="18" y="54" fill="#334155" font-size="15" font-family="Inter, Arial, sans-serif">Light and quick</text>
+      <circle cx="58" cy="122" r="18" fill="#94a3b8"/>
+      <text x="18" y="164" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">ma</text>
+      <text x="18" y="186" fill="#52607a" font-size="14" font-family="Inter, Arial, sans-serif">Unstressed.</text>
+    </g>
+  </g>
+</svg>

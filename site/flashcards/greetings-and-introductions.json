@@ -1,0 +1,20 @@
+[
+  {
+    "hanzi": "你好",
+    "pinyin": "nǐ hǎo",
+    "english": "hello",
+    "notes": "Starter greeting."
+  },
+  {
+    "hanzi": "我叫……",
+    "pinyin": "wǒ jiào…",
+    "english": "my name is …",
+    "notes": "Core self-introduction pattern."
+  },
+  {
+    "hanzi": "很高兴认识你",
+    "pinyin": "hěn gāoxìng rènshi nǐ",
+    "english": "nice to meet you",
+    "notes": "Polite meeting phrase."
+  }
+]
