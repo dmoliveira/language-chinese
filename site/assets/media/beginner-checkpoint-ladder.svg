@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+  <title id="title">Beginner checkpoint ladder</title>
+  <desc id="desc">A three-step ladder showing entry self-check, lesson quiz, and milestone checklist in order.</desc>
+  <rect width="960" height="340" rx="24" fill="#ffffff"/>
+  <rect x="18" y="18" width="924" height="304" rx="20" fill="#f8fbff" stroke="#d7deee"/>
+  <text x="42" y="56" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif" font-weight="700">Beginner Checkpoint Ladder</text>
+  <text x="42" y="82" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">Use these three checkpoints in order so you know whether to continue, review, or restart.</text>
+  <g transform="translate(74 130)">
+    <rect width="220" height="120" rx="18" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="18" y="34" fill="#1d4ed8" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">1. Entry self-check</text>
+    <text x="18" y="64" fill="#0f172a" font-size="16" font-family="Inter, Arial, sans-serif">Use after first references</text>
+    <text x="18" y="92" fill="#52607a" font-size="15" font-family="Inter, Arial, sans-serif">Decide whether to begin, review slowly, or move quickly.</text>
+  </g>
+  <path d="M304 190 L392 190" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="392,190 374,180 374,200" fill="#94a3b8"/>
+  <g transform="translate(404 100)">
+    <rect width="220" height="150" rx="18" fill="#effdf7" stroke="#a7f3d0"/>
+    <text x="18" y="34" fill="#0f766e" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">2. Beginner lesson quiz</text>
+    <text x="18" y="64" fill="#0f172a" font-size="16" font-family="Inter, Arial, sans-serif">Use after core lessons</text>
+    <text x="18" y="92" fill="#52607a" font-size="15" font-family="Inter, Arial, sans-serif">Check meaning, pattern recall, and one short production answer.</text>
+  </g>
+  <path d="M634 190 L722 190" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="722,190 704,180 704,200" fill="#94a3b8"/>
+  <g transform="translate(734 70)">
+    <rect width="160" height="180" rx="18" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="18" y="34" fill="#c2410c" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">3. Milestone</text>
+    <text x="18" y="64" fill="#0f172a" font-size="16" font-family="Inter, Arial, sans-serif">Use before moving on</text>
+    <text x="18" y="92" fill="#52607a" font-size="15" font-family="Inter, Arial, sans-serif">Confirm the full beginner slice feels stable.</text>
+  </g>
+</svg>

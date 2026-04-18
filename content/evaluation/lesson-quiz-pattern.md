@@ -45,7 +45,7 @@ Sample answers and rubric:
 1. **你好** means **hello**.
 2. **我叫 ...** means **my name is ...**.
 3. **名字** means **name**.
-4. A good answer is a short correct sentence such as **你好，我叫 Alex。**
+4. A good answer is a short correct sentence such as **你好，我叫安娜。**
 
 Rubric for question 4:
 
