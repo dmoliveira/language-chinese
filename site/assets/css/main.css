@@ -343,6 +343,40 @@ a:focus {
   color: var(--accent-strong);
 }
 
+.progress-stack {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.progress-item {
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.85);
+}
+
+.progress-item strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--accent-strong);
+}
+
+.progress-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 0.65rem;
+}
+
+.progress-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #0f766e);
+}
+
 .timeline {
   display: grid;
   gap: 1rem;
