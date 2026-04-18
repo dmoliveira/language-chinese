@@ -10,9 +10,9 @@
       status = document.createElement("p");
       status.className = "audio-status";
       status.setAttribute("data-audio-status", "true");
-      status.setAttribute("aria-live", "polite");
       scope.appendChild(status);
     }
+    status.setAttribute("aria-live", "polite");
     return status;
   }
 

@@ -16,8 +16,8 @@
   <g transform="translate(362 116)">
     <rect width="230" height="130" rx="18" fill="#effdf7" stroke="#a7f3d0"/>
     <text x="20" y="34" fill="#0f766e" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">2. Say your name</text>
-    <text x="20" y="72" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">我叫 Alex</text>
-    <text x="20" y="98" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">wǒ jiào Alex · my name is Alex</text>
+    <text x="20" y="72" fill="#0f172a" font-size="28" font-family="Inter, Arial, sans-serif">我叫安娜</text>
+    <text x="20" y="98" fill="#52607a" font-size="16" font-family="Inter, Arial, sans-serif">wǒ jiào Ānnà · my name is Anna</text>
   </g>
   <path d="M604 182 L674 182" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
   <polygon points="674,182 656,172 656,192" fill="#94a3b8"/>

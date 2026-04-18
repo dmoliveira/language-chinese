@@ -15,7 +15,7 @@ related_references:
   - reference-foundations-002
 related_decks:
   - deck-foundations-002
-transcript_available: false
+transcript_available: true
 source_notes: original
 license: CC BY-SA 4.0
 slug: first-characters-and-high-frequency-words
@@ -53,14 +53,14 @@ Read this short text three times:
 
 > 你好！(nǐ hǎo) — Hello!
 >
-> 我叫 Lin。(wǒ jiào Lin.) — My name is Lin.
+> 我叫安娜。(wǒ jiào Ānnà.) — My name is Anna.
 >
 > 你叫什么名字？(nǐ jiào shénme míngzi?) — What is your name?
 
 Reading support:
 
 - 你好 = hello
-- 我叫 Lin = My name is Lin
+- 我叫安娜 = My name is Anna
 - 你叫什么名字？= What is your name?
 
 What to notice:
@@ -92,8 +92,8 @@ What to notice:
 
 ## Transcript or Media Notes
 
-- No audio required for this reading lesson in the MVP draft.
-- If audio is added later, include full transcript alignment here.
+- Browser-audio support is now included for the core starter words and a short reading prompt.
+- Keep transcript lines aligned with the playable items and character-recognition visual.
 
 ## Source and License Notes
 

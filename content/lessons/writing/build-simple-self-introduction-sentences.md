@@ -16,7 +16,7 @@ related_references:
 related_decks:
   - deck-foundations-001
   - deck-foundations-002
-transcript_available: false
+transcript_available: true
 source_notes: original
 license: CC BY-SA 4.0
 slug: build-simple-self-introduction-sentences
@@ -48,11 +48,11 @@ Core pattern:
 
 Start with one short model:
 
-> 你好，我叫 Emma。
+> 你好，我叫安娜。
 
 You can extend it:
 
-> 你好，我叫 Emma。很高兴认识你。
+> 你好，我叫安娜。很高兴认识你。
 
 Writing advice:
 
@@ -62,7 +62,7 @@ Writing advice:
 
 ## Practice
 
-1. Write: “Hello, my name is Alex.”
+1. Write: “Hello, my name is Anna.”
 2. Replace the name in this sentence: **你好，我叫 ___。**
 3. Write a two-sentence self-introduction using **你好** and **很高兴认识你**.
 
@@ -70,9 +70,9 @@ Writing advice:
 
 Possible answers:
 
-1. **你好，我叫 Alex。**
+1. **你好，我叫安娜。**
 2. Any personal or example name is acceptable.
-3. Example: **你好，我叫 Maria。很高兴认识你。**
+3. Example: **你好，我叫安娜。很高兴认识你。**
 
 Rubric:
 
@@ -91,7 +91,7 @@ Rubric:
 
 ## Transcript or Media Notes
 
-- No media required for this writing lesson in the MVP draft.
+- Browser-audio support is now included for the model sentence and reusable phrase chunks.
 
 ## Source and License Notes
 
