@@ -1,5 +1,69 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-id" content="page-flashcards"><meta name="page-slug" content="flashcards"><title>Flashcards</title><link rel="stylesheet" href="../assets/css/main.css"></head>
-  <body><main class="site-shell"><header class="site-header"><a class="site-brand" href="../">Language Chinese<small>Review little and often</small></a><nav class="site-nav" aria-label="Primary"><a href="../study-plans/">Plans</a><a href="../references/">References</a><a href="../evaluation/">Checks</a></nav></header><section class="hero"><span class="eyebrow">Flashcard workflow</span><h1>Use flashcards to revisit words and sentence patterns without overloading yourself.</h1><p>Decks work best after you have seen vocabulary in a lesson or study plan. Keep sessions short, say items aloud, and recycle trouble cards into your next review day.</p></section><section class="two-column section"><article class="panel visual"><h2>How deck review fits your study cycle</h2><img src="../assets/media/listening-loop-diagram.svg" alt="Diagram showing a simple beginner loop from hearing Chinese, matching meaning, repeating it, and then reviewing with a deck."></article><article class="panel"><h2>Fast deck routine</h2><div class="callout-grid"><div class="callout"><strong>1. Read</strong><span class="muted">See hanzi, pinyin, and meaning together once.</span></div><div class="callout"><strong>2. Say</strong><span class="muted">Read the card aloud before flipping or moving on.</span></div><div class="callout"><strong>3. Recycle</strong><span class="muted">Repeat hard cards the next day instead of cramming.</span></div></div><p><a href="../dashboard/">Open the beginner dashboard</a> to see where deck review fits in the full study cycle.</p></article></section><section class="grid section"><article class="card"><h2>Greetings and Introductions Deck</h2><p class="muted">Starter review for hello, pronouns, names, and a first self-introduction pattern.</p><p><a href="greetings-and-introductions.json">Download JSON</a> · <a href="greetings-and-introductions.csv">Download CSV</a></p></article><article class="card"><h2>Core Starter Vocabulary Deck</h2><p class="muted">A small follow-up deck with high-frequency beginner words and characters.</p><p><a href="core-starter-vocabulary.json">Download JSON</a> · <a href="core-starter-vocabulary.csv">Download CSV</a></p></article></section><section class="two-column section"><article class="panel"><h2>Best practices</h2><ul class="list-clean"><li>Study after a lesson, not before it.</li><li>Say pinyin and meaning out loud.</li><li>Keep beginner sessions under 10 minutes.</li><li>Return hard cards to the next day.</li></ul></article><article class="panel"><h2>Pair with other tools</h2><ul class="list-clean"><li><a href="../study-plans/">Study plans</a> give timing.</li><li><a href="../references/">References</a> fix sound uncertainty.</li><li><a href="../evaluation/">Checks</a> confirm whether recall is usable.</li></ul></article></section></main></body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="page-id" content="page-flashcards">
+    <meta name="page-slug" content="flashcards">
+    <title>Mandarin flashcards | Language Chinese</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script defer src="../assets/js/audio-tools.js"></script>
+    <script defer src="../assets/js/review.js"></script>
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="site-header">
+        <a class="site-brand" href="../">Language Chinese<small>Review little and often</small></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../browse/">Browse</a>
+          <a href="../study-plans/">Plans</a>
+          <a href="../references/">References</a>
+          <a href="../evaluation/">Checks</a>
+          <a href="../dashboard/">Dashboard</a>
+        </nav>
+      </header>
+      <div class="review">
+        <h1 class="page-title">Mandarin flashcards</h1>
+        <p class="lede">Say the phrase aloud, then check the pinyin and meaning. Choose “Again” to see a card later in this round.</p>
+        <section class="panel section" aria-label="Practice" id="practice" hidden>
+          <label for="deck"><strong>Deck</strong></label>
+          <select id="deck"></select>
+          <p id="review-status" role="status"></p>
+          <progress id="mastered" aria-label="Cards learned" value="0" max="1"></progress>
+          <div class="review-prompt" id="prompt" hidden>
+            <strong lang="zh-Hans" id="hanzi"></strong>
+            <div id="answer" aria-live="polite" hidden>
+              <p class="pinyin-line" id="pinyin" lang="zh-Latn"></p>
+              <p class="english-line" id="english"></p>
+            </div>
+            <div class="button-row">
+              <button class="audio-button" type="button" data-audio-text="" id="listen">▶ Listen</button>
+              <button class="button" type="button" id="reveal" aria-controls="answer">Show answer</button>
+            </div>
+            <p class="audio-status" data-audio-status role="status"></p>
+          </div>
+          <div class="button-row">
+            <button class="button secondary" type="button" id="again" aria-describedby="answer" hidden>Again</button>
+            <button class="button" type="button" id="known" hidden>Got it</button>
+            <button class="button" type="button" id="restart" hidden>Review again</button>
+          </div>
+        </section>
+        <details class="panel section" open id="downloads">
+          <summary>Deck downloads · JSON and CSV</summary>
+          <ul class="list-clean">
+            <li>Greetings and introductions · <a href="greetings-and-introductions.json">JSON</a> · <a href="greetings-and-introductions.csv">CSV</a></li>
+            <li>Starter vocabulary · <a href="core-starter-vocabulary.json">JSON</a> · <a href="core-starter-vocabulary.csv">CSV</a></li>
+            <li>Family and personal information · <a href="family-and-personal-information-core-set.json">JSON</a> · <a href="family-and-personal-information-core-set.csv">CSV</a></li>
+            <li>Food and preferences · <a href="food-and-preferences-core-set.json">JSON</a> · <a href="food-and-preferences-core-set.csv">CSV</a></li>
+            <li>Places and plans · <a href="places-and-plans-core-set.json">JSON</a> · <a href="places-and-plans-core-set.csv">CSV</a></li>
+            <li>Habits and preferences · <a href="habits-and-preferences-core-set.json">JSON</a> · <a href="habits-and-preferences-core-set.csv">CSV</a></li>
+            <li>Reasons and choices · <a href="reasons-and-choices-core-set.json">JSON</a> · <a href="reasons-and-choices-core-set.csv">CSV</a></li>
+            <li>Connected descriptions · <a href="connected-description-core-set.json">JSON</a> · <a href="connected-description-core-set.csv">CSV</a></li>
+            <li>Summary and discussion · <a href="summary-and-discussion-core-set.json">JSON</a> · <a href="summary-and-discussion-core-set.csv">CSV</a></li>
+            <li>Tech introductions · <a href="tech-self-introduction-core-set.json">JSON</a> · <a href="tech-self-introduction-core-set.csv">CSV</a></li>
+          </ul>
+        </details>
+      </div>
+    </main>
+  </body>
 </html>

@@ -29,8 +29,8 @@
     }
   }
 
-  function speakText(text, lang) {
-    if (!("speechSynthesis" in window)) {
+  function speakText(text, lang, button) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       return false;
     }
 
@@ -39,6 +39,14 @@
     utterance.lang = lang || "zh-CN";
     utterance.rate = utterance.lang === "en-US" ? 0.95 : 0.82;
     utterance.pitch = 1;
+    utterance.onend = function () {
+      if (button.dataset.audioText === text) setStatus(button, "Playback finished.");
+    };
+    utterance.onerror = function (event) {
+      if (event.error !== "canceled" && event.error !== "interrupted" && button.dataset.audioText === text) {
+        setStatus(button, "No audio available. Check that your device has a voice for this language.");
+      }
+    };
     window.speechSynthesis.speak(utterance);
     return true;
   }
@@ -49,7 +57,7 @@
       button.addEventListener("click", function () {
         var text = button.getAttribute("data-audio-text") || "";
         var lang = button.getAttribute("data-audio-lang") || "zh-CN";
-        var ok = speakText(text, lang);
+        var ok = speakText(text, lang, button);
         if (!ok) {
           setStatus(button, "Audio playback is not supported in this browser.");
         } else {

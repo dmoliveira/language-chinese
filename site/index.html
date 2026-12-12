@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="page-id" content="page-home">
     <meta name="page-slug" content="/">
-    <title>Language Chinese</title>
+    <title>Learn Chinese with short lessons and flashcards | Language Chinese</title>
+    <meta name="description" content="Start learning Mandarin with pinyin, spoken examples and free flashcards. Practice everyday conversations or explore Chinese for software and AI.">
     <link rel="stylesheet" href="assets/css/main.css">
+    <script defer src="assets/js/audio-tools.js"></script>
   </head>
   <body>
     <main class="site-shell">
@@ -14,8 +16,8 @@
         <a class="site-brand" href="./">Language Chinese<small>开放中文学习 · Open self-study Chinese</small></a>
         <nav class="site-nav" aria-label="Primary">
           <a href="start-here/">Start Here</a>
-          <a href="learn-by-skill/">Skills</a>
-          <a href="learn-by-goal/">Goals</a>
+          <a href="browse/">Browse</a>
+          <a href="flashcards/">Flashcards</a>
           <a href="study-plans/">Study Plans</a>
           <a href="references/">References</a>
           <a href="evaluation/">Checks</a>
@@ -23,26 +25,31 @@
         </nav>
       </header>
 
-      <section class="hero">
-        <span class="eyebrow">Beginner-first handbook</span>
-        <h1>Build practical Chinese step by step.</h1>
-        <p>Language Chinese is an open, GitHub Pages-friendly study site for English speakers. Use it like a guided handbook: start with pronunciation and survival basics, follow a skill path or a goal path, and keep reviewing with study plans, flashcards, and self-checks.</p>
-        <div class="button-row">
-          <a class="button" href="start-here/">Start the beginner route</a>
-          <a class="button secondary" href="learn-by-goal/">Choose a learning goal</a>
+      <section class="hero study-intro">
+        <div>
+          <span class="eyebrow">Mandarin for beginners</span>
+          <h1>Start with a simple hello.</h1>
+          <p>Listen to the tones, say your name and build up to a conversation. Each lesson pairs Chinese characters with pinyin and English.</p>
+          <div class="button-row">
+            <a class="button" href="start-here/">Start learning</a>
+            <a class="button secondary" href="flashcards/">Practice cards</a>
+          </div>
         </div>
-        <div class="stats" aria-label="Project highlights">
-          <div class="stat"><strong>4 core skills</strong><span class="muted">Listening, reading, writing, speaking</span></div>
-          <div class="stat"><strong>2 goal routes</strong><span class="muted">General Chinese and optional tech overlay</span></div>
-          <div class="stat"><strong>Open study tools</strong><span class="muted">References, review plans, evaluations, and dashboard guidance</span></div>
-        </div>
+        <article class="phrase-demo">
+          <span class="eyebrow">Your first greeting</span>
+          <strong lang="zh-Hans">你好</strong>
+          <span class="pinyin-line" lang="zh-Latn">nǐ hǎo</span>
+          <p>Hello</p>
+          <button class="audio-button" type="button" data-audio-text="你好">▶ Hear the phrase</button>
+          <p class="audio-status" data-audio-status role="status"></p>
+        </article>
       </section>
 
       <section class="section grid" aria-label="Main site areas">
         <article class="card">
-          <h2>Start with structure</h2>
-          <p class="muted">If you are new, begin with tones, pinyin, and the first two-week starter plan.</p>
-          <p><a href="start-here/">Open Start Here</a></p>
+          <h2>Learn the sounds</h2>
+          <p class="muted">Hear the four tones and follow their pitch contours.</p>
+          <p><a href="references/pinyin-and-tone-basics.html">Practice tones</a></p>
         </article>
         <article class="card">
           <h2>Learn by skill</h2>
@@ -59,11 +66,6 @@
           <p class="muted">Use plans, flashcards, and milestone checks to keep momentum.</p>
           <p><a href="study-plans/">See study plans</a></p>
         </article>
-        <article class="card">
-          <h2>Track progress</h2>
-          <p class="muted">Use the beginner dashboard to see the current study loop at a glance.</p>
-          <p><a href="dashboard/">Open dashboard</a></p>
-        </article>
       </section>
 
       <section class="section two-column">
@@ -78,39 +80,9 @@
           </ol>
         </article>
         <article class="panel">
-          <h2 class="section-title">Design principles</h2>
-          <ul class="list-clean">
-            <li>General Chinese first, then optional technical vocabulary.</li>
-            <li>Short, reusable study sessions for self-learners.</li>
-            <li>Open licensing and contribution-friendly structure.</li>
-            <li>Pages designed to work cleanly on GitHub Pages.</li>
-          </ul>
-          <div class="tag-row" aria-label="Project tags">
-            <span class="tag">Beginner-friendly</span>
-            <span class="tag">Open content</span>
-            <span class="tag">Printable pathways</span>
-            <span class="tag">Tech overlay optional</span>
-          </div>
-        </article>
-      </section>
-
-      <section class="section two-column">
-        <article class="panel visual">
-          <h2 class="section-title">New multimedia study tools</h2>
-          <img src="assets/media/self-introduction-flow.svg" alt="Diagram showing a beginner self-introduction flow from hello, to saying your name, to nice to meet you.">
-        </article>
-        <article class="panel">
-          <h2 class="section-title">Try the richer beginner experience</h2>
-          <ul class="list-clean">
-            <li><a href="references/pinyin-and-tone-basics.html">See the tone contour diagram and play tone examples</a></li>
-            <li><a href="references/pronunciation-guide.html">Use the pronunciation page with guided audio playback</a></li>
-            <li><a href="learn-by-skill/listening/greetings-and-introductions.html">Open the listening lesson with sample dialogue audio</a></li>
-            <li><a href="learn-by-skill/speaking/pronunciation-tones-and-basic-self-introduction.html">Practice the speaking lesson with model introduction audio</a></li>
-          </ul>
-          <div class="button-row">
-            <a class="button" href="learn-by-skill/listening/greetings-and-introductions.html">Start with listening audio</a>
-            <a class="button secondary" href="references/pronunciation-guide.html">Open pronunciation tools</a>
-          </div>
+          <h2 class="section-title">Introduce yourself</h2>
+          <div class="visual"><img loading="lazy" src="assets/media/self-introduction-flow.svg" alt="Say hello, give your name, then say nice to meet you."></div>
+          <p><a href="flashcards/">Review the three phrases →</a></p>
         </article>
       </section>
 

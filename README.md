@@ -17,6 +17,7 @@ This repository currently includes:
 - MVP planning and specifications under `docs/`
 - starter Level 0 curriculum content under `content/`
 - a static study site with beginner routes, a dashboard, printable review materials, and self-checks under `site/`
+- [interactive flashcards](site/flashcards/) with ten decks, spoken prompts, retry rounds and JSON/CSV downloads
 - GitHub Pages deployment workflow under `.github/workflows/`
 
 ## Preview the site
@@ -61,10 +62,9 @@ Please read `CONTRIBUTING.md` before contributing code, content, media, or data.
 
 ## Near-term roadmap
 
-- improve the homepage and site styling
 - add the remaining MVP references
 - expand learner-facing HTML pages from the source content
-- add flashcard exports and richer quiz interactions
+- expand flashcard coverage and quiz interactions
 
 ## Audience
 
