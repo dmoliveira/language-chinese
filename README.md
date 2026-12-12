@@ -16,14 +16,26 @@ This repository currently includes:
 
 - MVP planning and specifications under `docs/`
 - starter Level 0 curriculum content under `content/`
-- a static site scaffold under `site/`
+- a static study site with beginner routes, a dashboard, printable review materials, and self-checks under `site/`
 - GitHub Pages deployment workflow under `.github/workflows/`
+
+## Preview the site
+
+From the repository root, run:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open [Start Here](http://127.0.0.1:8000/start-here/) for the beginner route or
+the [dashboard](http://127.0.0.1:8000/dashboard/) for review. Serving `site/`
+as the web root lets directory links resolve as they do on GitHub Pages.
 
 ## Repository structure
 
 - `content/` — lessons, references, decks, study plans, evaluation content, templates
 - `docs/` — product, curriculum, accessibility, roadmap, sourcing, and governance specs
-- `scripts/` — helper scripts and validation utilities
+- `scripts/` — location for future validation and export tools
 - `site/` — public GitHub Pages site files
 
 ## Licensing
@@ -40,7 +52,8 @@ See:
 
 This repo is prepared for GitHub Pages deployment from GitHub Actions.
 
-The workflow publishes the `site/` directory as the public site.
+The workflow publishes `site/` directly on pushes to `main`. Edit the HTML in
+`site/` when updating a lesson; changes in `content/` are not built automatically.
 
 ## Contributing
 
