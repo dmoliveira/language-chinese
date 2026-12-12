@@ -31,12 +31,22 @@
     const prior = records.get(id);
     const now = Date.now();
     // Extra practice before a due date must not skip intervals.
-    if (correct && prior?.due > now) return;
+    if (correct && prior?.due > now) return () => true;
     const level = correct ? Math.min((prior?.level ?? -1) + 1, intervals.length - 1) : -1;
     const due = new Date(now);
     if (correct) due.setDate(due.getDate() + intervals[level]);
-    records.set(id, { deck, hanzi, level, due: due.getTime() });
+    const next = { deck, hanzi, level, due: due.getTime() };
+    records.set(id, next);
     save();
+    return () => {
+      // A newer rating in another tab wins over a stale undo.
+      const current = records.get(id);
+      if (current?.due !== next.due || current.level !== next.level) return false;
+      if (prior) records.set(id, prior);
+      else records.delete(id);
+      save();
+      return true;
+    };
   }
 
   const dueNow = card => card.due <= Date.now();

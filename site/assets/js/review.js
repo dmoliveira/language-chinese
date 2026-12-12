@@ -5,12 +5,16 @@
   const cache = new Map();
   const direction = byId("direction");
   const due = byId("due");
+  const undo = byId("undo");
+  const reset = byId("reset-round");
+  const rounds = new Map();
   const params = new URLSearchParams(location.search);
   due.checked = params.get("due") === "1";
   if (["english", "listen"].includes(params.get("prompt"))) direction.value = params.get("prompt");
   let queue = [];
   let total = 0;
   let request;
+  let lastRating;
 
   for (const link of downloads.querySelectorAll('a[href$=".json"]')) {
     const title = link.parentElement.firstChild.textContent.split(" ·")[0];
@@ -21,6 +25,40 @@
   byId("practice").hidden = false;
   downloads.open = false;
 
+  // Due reviews always start from the current schedule. Full rounds keep their
+  // retry order in this tab only; challenge URLs never include learner progress.
+  const roundKey = () => `mandarin-round-v1:${deck.value}`;
+  function rememberRound() {
+    if (due.checked) return;
+    const key = roundKey();
+    const pending = queue.length && (lastRating || total !== queue.length ||
+      queue.some((card, i) => card !== cache.get(deck.value)[i]));
+    const round = pending ? {
+      deck: cache.get(deck.value).map(card => card.hanzi),
+      remaining: queue.map(card => card.hanzi)
+    } : null;
+    rounds.set(key, round);
+    try {
+      if (round) sessionStorage.setItem(key, JSON.stringify(round));
+      else sessionStorage.removeItem(key);
+    } catch { /* In-memory rounds still work when switching decks. */ }
+  }
+
+  function savedQueue(cards) {
+    const key = roundKey();
+    if (!rounds.has(key)) {
+      try { rounds.set(key, JSON.parse(sessionStorage.getItem(key))); } catch { return null; }
+    }
+    const round = rounds.get(key);
+    if (!Array.isArray(round?.deck) || round.deck.length !== cards.length ||
+        cards.some((card, i) => card.hanzi !== round.deck[i]) ||
+        !Array.isArray(round.remaining) || !round.remaining.length ||
+        new Set(round.remaining).size !== round.remaining.length) return null;
+    const index = new Map(cards.map(card => [card.hanzi, card]));
+    const pending = round.remaining.map(hanzi => index.get(hanzi));
+    return pending.every(Boolean) ? pending : null;
+  }
+
   function showCard(focus) {
     window.speechSynthesis?.cancel();
     const card = queue[0];
@@ -29,7 +67,9 @@
     byId("review-status").textContent = card
       ? `${total - queue.length} of ${total} learned · ${queue.length} left`
       : total ? `Round complete! You recalled all ${total} cards.` : "Nothing due in this deck.";
-    byId("restart").textContent = due.checked ? "Practice full deck" : "Review again";
+    byId("restart").textContent = due.checked ? "Open full deck" : "Review again";
+    undo.hidden = !lastRating;
+    reset.hidden = due.checked || !card || !rounds.get(roundKey());
     byId("prompt").hidden = !card;
     byId("restart").hidden = Boolean(card);
     byId("again").hidden = byId("known").hidden = byId("answer").hidden = true;
@@ -50,6 +90,8 @@
 
   async function start(focus = false) {
     request?.abort();
+    lastRating = null;
+    undo.hidden = reset.hidden = true;
     window.speechSynthesis?.cancel();
     const controller = new AbortController();
     request = controller;
@@ -81,9 +123,12 @@
       return;
     }
     if (controller.signal.aborted) return;
-    queue = cache.get(id).filter(card => !due.checked || studyProgress.isDue(id, card.hanzi));
-    total = queue.length;
+    const cards = cache.get(id);
+    const restored = !due.checked && savedQueue(cards);
+    queue = restored || cards.filter(card => !due.checked || studyProgress.isDue(id, card.hanzi));
+    total = due.checked ? queue.length : cards.length;
     showCard(focus);
+    if (restored) byId("review-status").prepend("Resumed · ");
   }
 
   function syncUrl() {
@@ -104,14 +149,28 @@
     byId("again").hidden = byId("known").hidden = byId("answer").hidden = false;
     byId("again").focus();
   });
-  byId("again").addEventListener("click", () => {
-    studyProgress.rate(deck.value, queue[0].hanzi, false);
-    queue.push(queue.shift());
+  function rate(correct) {
+    lastRating = { queue: [...queue], revert: studyProgress.rate(deck.value, queue[0].hanzi, correct) };
+    const rated = queue.shift();
+    if (!correct) queue.push(rated);
+    rememberRound();
     showCard(true);
+  }
+  byId("again").addEventListener("click", () => rate(false));
+  byId("known").addEventListener("click", () => rate(true));
+  undo.addEventListener("click", () => {
+    const restored = lastRating.revert();
+    queue = lastRating.queue;
+    lastRating = null;
+    rememberRound();
+    showCard(false);
+    byId("reveal").click();
+    byId("review-status").prepend(restored ? "Rating undone · " : "Kept a newer rating from another tab · ");
   });
-  byId("known").addEventListener("click", () => {
-    studyProgress.rate(deck.value, queue[0].hanzi, true);
-    queue.shift();
+  reset.addEventListener("click", () => {
+    lastRating = null;
+    queue = [...cache.get(deck.value)];
+    rememberRound();
     showCard(true);
   });
   byId("restart").addEventListener("click", () => {

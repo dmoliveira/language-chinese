@@ -18,6 +18,7 @@ This repository currently includes:
 - starter Level 0 curriculum content under `content/`
 - a static study site with beginner routes, a dashboard, printable review materials, and self-checks under `site/`
 - [interactive flashcards](site/flashcards/) with ten decks, Chinese, English or listening prompts, retry rounds and JSON/CSV downloads
+- Full decks resume in the same tab after a reload or deck change. **Undo rating** restores the last card and its previous review date, even at the end of a round.
 - A local [dashboard](site/dashboard/) with five checkable milestones and due-only reviews at 1, 3, 7, 14 and 30 days
 - GitHub Pages deployment workflow under `.github/workflows/`
 
