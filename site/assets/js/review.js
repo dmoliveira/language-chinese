@@ -8,12 +8,14 @@
   const attempt = byId("attempt");
   const feedback = byId("feedback");
   const due = byId("due");
+  const fresh = byId("new-only");
   const batch = byId("batch");
   const undo = byId("undo");
   const reset = byId("reset-round");
   const rounds = new Map();
   const params = new URLSearchParams(location.search);
   due.checked = params.get("due") === "1";
+  fresh.checked = !due.checked && params.get("new") === "1";
   batch.checked = params.get("batch") === "5";
   if (["english", "listen", "pinyin"].includes(params.get("prompt"))) direction.value = params.get("prompt");
   let queue = [];
@@ -40,7 +42,7 @@
   // retry order in this tab only; challenge URLs never include learner progress.
   const roundKey = () => `mandarin-round-v1:${deck.value}`;
   function rememberRound() {
-    if (due.checked) return;
+    if (due.checked || fresh.checked) return;
     const key = roundKey();
     const pending = queue.length && (lastRating || total !== queue.length ||
       queue.some((card, i) => card !== cache.get(deck.value)[i]));
@@ -92,12 +94,13 @@
     byId("mastered").value = total - queue.length;
     byId("review-status").textContent = card
       ? `${total - queue.length} of ${total} learned · ${queue.length} left`
-      : total ? `Round complete! You recalled all ${total} cards.` : deck.value === "all" ? "Nothing due right now." : "Nothing due in this deck.";
+      : total ? `Round complete! You recalled all ${total} ${total === 1 ? "card" : "cards"}.`
+      : fresh.checked ? "You’ve practiced every card in this deck." : deck.value === "all" ? "Nothing due right now." : "Nothing due in this deck.";
     if (!card && more) byId("review-status").append(` ${more} more due.`);
     byId("restart").textContent = loadFailed ? "Retry missing decks" : more ? `Review next ${Math.min(5, more)}`
-      : deck.value === "all" ? "Practice greetings" : due.checked ? "Open full deck" : "Review again";
+      : deck.value === "all" ? "Practice greetings" : due.checked || fresh.checked ? "Open full deck" : "Review again";
     undo.hidden = !lastRating;
-    reset.hidden = due.checked || !card || !rounds.get(roundKey());
+    reset.hidden = due.checked || fresh.checked || !card || !rounds.get(roundKey());
     byId("prompt").hidden = !card;
     byId("restart").hidden = Boolean(card);
     byId("again").hidden = byId("known").hidden = byId("answer").hidden = true;
@@ -154,8 +157,12 @@
     const id = deck.value;
     const mixed = id === "all";
     due.disabled = mixed;
+    fresh.parentElement.hidden = mixed;
     batch.parentElement.hidden = !mixed;
-    if (mixed) due.checked = true;
+    if (mixed) {
+      due.checked = true;
+      fresh.checked = false;
+    }
     // Only fetch decks on the due list, using the published download list as an allowlist.
     const dueNow = mixed ? studyProgress.dueCards().filter(card => titles.has(card.deck)) : [];
     const scheduled = mixed && batch.checked ? dueNow.slice(0, 5) : dueNow;
@@ -189,9 +196,11 @@
       syncUrl();
       return start(focus);
     }
-    const restored = !due.checked && savedQueue(cards);
-    queue = restored || cards.filter(card => !due.checked || studyProgress.isDue(card.deck, card.hanzi));
-    total = due.checked ? queue.length : cards.length;
+    const restored = !due.checked && !fresh.checked && savedQueue(cards);
+    queue = restored || cards.filter(card => fresh.checked
+      ? studyProgress.isNew(card.deck, card.hanzi)
+      : !due.checked || studyProgress.isDue(card.deck, card.hanzi));
+    total = due.checked || fresh.checked ? queue.length : cards.length;
     showCard(focus);
     if (!queue.length && loadFailed) byId("review-status").textContent = "No other cards are due.";
     if (restored) byId("review-status").prepend("Resumed · ");
@@ -202,18 +211,30 @@
     url.searchParams.set("deck", deck.value);
     if (due.checked) url.searchParams.set("due", "1");
     else url.searchParams.delete("due");
+    if (fresh.checked) url.searchParams.set("new", "1");
+    else url.searchParams.delete("new");
     if (deck.value === "all" && batch.checked) url.searchParams.set("batch", "5");
     else url.searchParams.delete("batch");
     if (direction.value === "hanzi") url.searchParams.delete("prompt");
     else url.searchParams.set("prompt", direction.value);
     history.replaceState(history.state, "", url);
   }
-  for (const control of [deck, due, batch]) control.addEventListener("change", () => {
+  for (const control of [deck, due, batch, fresh]) control.addEventListener("change", () => {
     if (control === deck && due.disabled) due.checked = false;
+    if (control === fresh && fresh.checked) due.checked = false;
+    if (control === due && due.checked) fresh.checked = false;
     start();
     syncUrl();
   });
   direction.addEventListener("change", () => { syncUrl(); if (!byId("prompt").hidden) showCard(direction.value === "pinyin"); });
+  const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+  function previewRating() {
+    const card = queue[0];
+    if (!card || byId("answer").hidden) return;
+    const when = studyProgress.nextReview(card.deck, card.hanzi);
+    byId("next-review").textContent = `Got it → review ${dateFormat.format(when)} · Again → repeat this round`;
+  }
+  document.addEventListener("schedulechange", previewRating);
   function reveal(matched) {
     spelling.hidden = true;
     feedback.textContent = matched ? "Correct spelling and tones. Choose a rating." : "";
@@ -221,6 +242,7 @@
     byId("hanzi").hidden = false;
     if (direction.value === "listen") byId("cue").hidden = true;
     byId("again").hidden = byId("known").hidden = byId("answer").hidden = false;
+    previewRating();
     byId(matched ? "known" : "again").focus();
   }
   byId("reveal").addEventListener("click", () => reveal(false));
@@ -267,6 +289,7 @@
     if (!loadFailed && !more) {
       if (deck.value === "all") deck.selectedIndex = 0;
       due.checked = false;
+      fresh.checked = false;
     }
     syncUrl();
     start(true);

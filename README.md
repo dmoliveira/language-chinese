@@ -24,6 +24,7 @@ This repository currently includes:
 - Preview upcoming review days or practice all due cards together, oldest first. Mixed reviews load only the decks you need and keep each card’s original schedule. With a practice button focused, use **L** to listen, **R** to reveal, **1** or **2** to rate, and **U** to undo.
 - The dashboard updates when the next review comes due. If a deck fails to load during mixed practice, finish the available cards and retry the missing decks without repeating successful ratings.
 - **Quick review** takes the five oldest due cards at a time. A missed card stays in that batch until you recall it. Use **S** on a practice button for a slower replay of the phrase.
+- Choose **New cards only** to study unrated phrases without replacing your full-deck queue. Revealing a card previews the next review date; early practice keeps the existing date.
 - GitHub Pages deployment workflow under `.github/workflows/`
 
 ## Preview the site

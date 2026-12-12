@@ -31,7 +31,10 @@
             <label>Deck<select id="deck"></select></label>
             <label>Prompt<select id="direction"><option value="hanzi">Chinese</option><option value="english">English</option><option value="listen">Listening</option><option value="pinyin">Type pinyin</option></select></label>
           </div>
-          <label class="review-filter"><input type="checkbox" id="due"> Due cards only</label>
+          <div class="review-filters">
+            <label class="review-filter"><input type="checkbox" id="due"> Due cards only</label>
+            <label class="review-filter"><input type="checkbox" id="new-only"> New cards only</label>
+          </div>
           <label class="review-filter" hidden><input type="checkbox" id="batch"> Quick review · 5 oldest due cards</label>
           <p class="muted" id="missing-decks" role="status" hidden></p>
           <p id="review-status" role="status"></p>
@@ -52,6 +55,7 @@
             <div id="answer" aria-live="polite" hidden>
               <p class="pinyin-line" id="pinyin" lang="zh-Latn"></p>
               <p class="english-line" id="english"></p>
+              <p id="next-review" class="muted"></p>
             </div>
             <div class="button-row">
               <button class="audio-button" type="button" data-audio-text="" id="listen">▶ Listen</button>
@@ -62,7 +66,7 @@
           </div>
           <div class="button-row">
             <button class="button secondary" type="button" id="again" aria-describedby="answer" hidden>Again</button>
-            <button class="button" type="button" id="known" hidden>Got it</button>
+            <button class="button" type="button" id="known" aria-describedby="next-review" hidden>Got it</button>
             <button class="button" type="button" id="restart" hidden>Review again</button>
             <button class="button secondary" type="button" id="undo" hidden>Undo rating</button>
             <button class="button secondary" type="button" id="reset-round" hidden>Start round over</button>

@@ -256,6 +256,8 @@ main:not(.site-shell) .site-header {
 .deck-options { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .8rem; }
 .deck-options label { font-weight: 700; min-width: 0; }
 .deck-options select { display: block; width: 100%; margin-top: .25rem; }
+.review-filters { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .4rem; }
+#next-review { margin: .5rem 0; font-size: .9rem; }
 .review-filter, #milestones div { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
 .review-filter input, #milestones input { width: 1.3rem; height: 1.3rem; flex-shrink: 0; accent-color: var(--success); }
 #milestones input:checked + a { color: var(--success); text-decoration: line-through; }

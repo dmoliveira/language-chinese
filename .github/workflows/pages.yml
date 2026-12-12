@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - docs/public-repo-pages-foundation
   workflow_dispatch:
 
 permissions:

@@ -29,17 +29,22 @@
     }
   }
 
+  function schedule(deck, hanzi, correct) {
+    const prior = records.get(`${deck}:${hanzi}`);
+    const now = Date.now();
+    // Extra practice before a due date must not skip intervals.
+    if (correct && prior?.due > now) return prior;
+    const level = correct ? Math.min((prior?.level ?? -1) + 1, intervals.length - 1) : -1;
+    const due = new Date(now);
+    if (correct) due.setDate(due.getDate() + intervals[level]);
+    return { deck, hanzi, level, due: due.getTime() };
+  }
   function rate(deck, hanzi, correct) {
     load();
     const id = `${deck}:${hanzi}`;
     const prior = records.get(id);
-    const now = Date.now();
-    // Extra practice before a due date must not skip intervals.
-    if (correct && prior?.due > now) return () => true;
-    const level = correct ? Math.min((prior?.level ?? -1) + 1, intervals.length - 1) : -1;
-    const due = new Date(now);
-    if (correct) due.setDate(due.getDate() + intervals[level]);
-    const next = { deck, hanzi, level, due: due.getTime() };
+    const next = schedule(deck, hanzi, correct);
+    if (next === prior) return () => true;
     records.set(id, next);
     save();
     return () => {
@@ -58,6 +63,8 @@
   const byDate = (a, b) => a.due - b.due;
   window.studyProgress = {
     rate,
+    isNew: (deck, hanzi) => !records.has(`${deck}:${hanzi}`),
+    nextReview: (deck, hanzi) => schedule(deck, hanzi, true).due,
     dueCards: () => [...records.values()].filter(dueNow).sort(byDate),
     isDue: (deck, hanzi) => {
       const card = records.get(`${deck}:${hanzi}`);
@@ -69,11 +76,13 @@
     if (event.key !== key && event.key !== null) return;
     load();
     if (tasks.length) renderDashboard();
+    else document.dispatchEvent(new Event("schedulechange"));
   });
   window.addEventListener("pageshow", event => {
     if (!event.persisted) return;
     load();
     if (tasks.length) renderDashboard();
+    else document.dispatchEvent(new Event("schedulechange"));
   });
   if (!tasks.length) return;
   function updateTasks() {
