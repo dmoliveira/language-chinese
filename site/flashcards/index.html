@@ -32,6 +32,7 @@
             <label>Prompt<select id="direction"><option value="hanzi">Chinese</option><option value="english">English</option><option value="listen">Listening</option><option value="pinyin">Type pinyin</option></select></label>
           </div>
           <label class="review-filter"><input type="checkbox" id="due"> Due cards only</label>
+          <label class="review-filter" hidden><input type="checkbox" id="batch"> Quick review · 5 oldest due cards</label>
           <p class="muted" id="missing-decks" role="status" hidden></p>
           <p id="review-status" role="status"></p>
           <progress id="mastered" aria-label="Cards learned" value="0" max="1"></progress>
@@ -54,6 +55,7 @@
             </div>
             <div class="button-row">
               <button class="audio-button" type="button" data-audio-text="" id="listen">▶ Listen</button>
+              <button class="audio-button" type="button" data-audio-text="" data-audio-slow id="slow">Slow replay</button>
               <button class="button" type="button" id="reveal" aria-controls="answer">Show answer</button>
             </div>
             <p class="audio-status" data-audio-status role="status"></p>
@@ -66,7 +68,7 @@
             <button class="button secondary" type="button" id="reset-round" hidden>Start round over</button>
             <a class="button secondary" href="../dashboard/">Dashboard</a>
           </div>
-          <p class="review-keys muted">On a card: <kbd>L</kbd> listen · <kbd>R</kbd> reveal · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>U</kbd> undo</p>
+          <p class="review-keys muted">On a card: <kbd>L</kbd> listen · <kbd>S</kbd> slow replay · <kbd>R</kbd> reveal · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>U</kbd> undo</p>
           <p class="muted" id="storage-note" role="status">Full rounds resume in this tab. Starting over keeps your review dates.</p>
         </section>
         <details class="panel section" open id="downloads">

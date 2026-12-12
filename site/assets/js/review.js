@@ -8,17 +8,20 @@
   const attempt = byId("attempt");
   const feedback = byId("feedback");
   const due = byId("due");
+  const batch = byId("batch");
   const undo = byId("undo");
   const reset = byId("reset-round");
   const rounds = new Map();
   const params = new URLSearchParams(location.search);
   due.checked = params.get("due") === "1";
+  batch.checked = params.get("batch") === "5";
   if (["english", "listen", "pinyin"].includes(params.get("prompt"))) direction.value = params.get("prompt");
   let queue = [];
   let total = 0;
   let request;
   let lastRating;
   let loadFailed = false;
+  let more = 0;
   const titles = new Map();
 
   for (const link of downloads.querySelectorAll('a[href$=".json"]')) {
@@ -90,7 +93,9 @@
     byId("review-status").textContent = card
       ? `${total - queue.length} of ${total} learned · ${queue.length} left`
       : total ? `Round complete! You recalled all ${total} cards.` : deck.value === "all" ? "Nothing due right now." : "Nothing due in this deck.";
-    byId("restart").textContent = loadFailed ? "Retry missing decks" : deck.value === "all" ? "Practice greetings" : due.checked ? "Open full deck" : "Review again";
+    if (!card && more) byId("review-status").append(` ${more} more due.`);
+    byId("restart").textContent = loadFailed ? "Retry missing decks" : more ? `Review next ${Math.min(5, more)}`
+      : deck.value === "all" ? "Practice greetings" : due.checked ? "Open full deck" : "Review again";
     undo.hidden = !lastRating;
     reset.hidden = due.checked || !card || !rounds.get(roundKey());
     byId("prompt").hidden = !card;
@@ -110,7 +115,7 @@
       byId("cue").hidden = !byId("hanzi").hidden;
       byId("cue").textContent = direction.value === "listen" ? "Listen, then repeat what you hear." : card.english;
       byId("english").hidden = direction.value === "english";
-      byId("listen").dataset.audioText = card.hanzi;
+      byId("slow").dataset.audioText = byId("listen").dataset.audioText = card.hanzi;
       byId("pinyin").textContent = card.pinyin;
       byId("english").textContent = card.english;
     }
@@ -149,9 +154,12 @@
     const id = deck.value;
     const mixed = id === "all";
     due.disabled = mixed;
+    batch.parentElement.hidden = !mixed;
     if (mixed) due.checked = true;
     // Only fetch decks on the due list, using the published download list as an allowlist.
-    const scheduled = mixed ? studyProgress.dueCards().filter(card => titles.has(card.deck)) : [];
+    const dueNow = mixed ? studyProgress.dueCards().filter(card => titles.has(card.deck)) : [];
+    const scheduled = mixed && batch.checked ? dueNow.slice(0, 5) : dueNow;
+    more = dueNow.length - scheduled.length;
     const ids = mixed ? [...new Set(scheduled.map(card => card.deck))] : [id];
     byId("prompt").hidden = byId("restart").hidden = byId("again").hidden = byId("known").hidden = true;
     byId("mastered").value = 0;
@@ -175,6 +183,12 @@
     const cards = mixed
       ? scheduled.map(item => cache.get(item.deck)?.find(card => card.hanzi === item.hanzi)).filter(Boolean)
       : cache.get(id);
+    // Don't loop on a stale schedule if an old card disappeared from the deck.
+    if (!cards.length && more && !loadFailed) {
+      batch.checked = false;
+      syncUrl();
+      return start(focus);
+    }
     const restored = !due.checked && savedQueue(cards);
     queue = restored || cards.filter(card => !due.checked || studyProgress.isDue(card.deck, card.hanzi));
     total = due.checked ? queue.length : cards.length;
@@ -188,11 +202,13 @@
     url.searchParams.set("deck", deck.value);
     if (due.checked) url.searchParams.set("due", "1");
     else url.searchParams.delete("due");
+    if (deck.value === "all" && batch.checked) url.searchParams.set("batch", "5");
+    else url.searchParams.delete("batch");
     if (direction.value === "hanzi") url.searchParams.delete("prompt");
     else url.searchParams.set("prompt", direction.value);
     history.replaceState(history.state, "", url);
   }
-  for (const control of [deck, due]) control.addEventListener("change", () => {
+  for (const control of [deck, due, batch]) control.addEventListener("change", () => {
     if (control === deck && due.disabled) due.checked = false;
     start();
     syncUrl();
@@ -234,11 +250,11 @@
   byId("known").addEventListener("click", () => rate(true));
   undo.addEventListener("click", () => {
     const restored = lastRating.revert();
-    queue = lastRating.queue;
+    if (restored) queue = lastRating.queue;
     lastRating = null;
     rememberRound();
-    showCard(false);
-    byId("reveal").click();
+    showCard(!restored);
+    if (restored) byId("reveal").click();
     byId("review-status").prepend(restored ? "Rating undone · " : "Kept a newer rating from another tab · ");
   });
   reset.addEventListener("click", () => {
@@ -248,7 +264,7 @@
     showCard(true);
   });
   byId("restart").addEventListener("click", () => {
-    if (!loadFailed) {
+    if (!loadFailed && !more) {
       if (deck.value === "all") deck.selectedIndex = 0;
       due.checked = false;
     }
@@ -256,8 +272,9 @@
     start(true);
   });
   byId("practice").addEventListener("keydown", event => {
+    if (event.repeat && event.key === "Enter") event.preventDefault();
     if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.target.tagName !== "BUTTON") return;
-    const id = { l: "listen", r: "reveal", 1: "again", 2: "known", u: "undo" }[event.key.toLowerCase()];
+    const id = { l: "listen", s: "slow", r: "reveal", 1: "again", 2: "known", u: "undo" }[event.key.toLowerCase()];
     if (!id || byId(id).closest("[hidden]")) return;
     event.preventDefault();
     byId(id).click();

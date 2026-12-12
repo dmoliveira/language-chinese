@@ -4,7 +4,9 @@
   const records = new Map();
   const milestones = new Set();
   const tasks = Array.from(document.querySelectorAll("#milestones input"));
+  let temporary = false;
   function load() {
+    if (temporary) return;
     let saved;
     try { saved = JSON.parse(localStorage.getItem(key)); } catch { return; }
     records.clear();
@@ -22,11 +24,13 @@
     try {
       localStorage.setItem(key, JSON.stringify({ cards: [...records.values()], milestones: [...milestones] }));
     } catch {
+      temporary = true;
       document.querySelector("#storage-note").textContent = "Storage unavailable. Progress lasts until you leave this page.";
     }
   }
 
   function rate(deck, hanzi, correct) {
+    load();
     const id = `${deck}:${hanzi}`;
     const prior = records.get(id);
     const now = Date.now();
@@ -40,6 +44,7 @@
     save();
     return () => {
       // A newer rating in another tab wins over a stale undo.
+      load();
       const current = records.get(id);
       if (current?.due !== next.due || current.level !== next.level) return false;
       if (prior) records.set(id, prior);
@@ -78,6 +83,7 @@
   }
   for (const task of tasks) {
     task.onchange = () => {
+      load();
       if (task.checked) milestones.add(task.value);
       else milestones.delete(task.value);
       save();
@@ -104,6 +110,8 @@
       wakeUp = setTimeout(renderDashboard, Math.min(next.due - now, 2147483647));
     }
     const reviewAll = document.querySelector("#review-all");
+    const quick = document.querySelector("#review-five");
+    quick.hidden = due.length <= 5;
     reviewAll.hidden = !due.length;
     reviewAll.textContent = `Review all due (${due.length})`;
     summary.textContent = cards.length ? `${cards.length} cards practiced · ${due.length} due now` : intro;
@@ -125,7 +133,7 @@
       dates.set(day, (dates.get(day) || 0) + 1);
     }
     upcoming.hidden = !dates.size;
-    if (focusedDeck || (active === reviewAll && reviewAll.hidden) || (upcoming.contains(active) && upcoming.hidden)) {
+    if (focusedDeck || (active === reviewAll && reviewAll.hidden) || (active === quick && quick.hidden) || (upcoming.contains(active) && upcoming.hidden)) {
       const target = [...list.children].find(link => link.dataset.deck === focusedDeck)
         || (reviewAll.hidden ? document.querySelector('a.button[href="../flashcards/"]') : reviewAll);
       target.focus({ preventScroll: true });

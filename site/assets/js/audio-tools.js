@@ -1,4 +1,5 @@
 (function () {
+  var playing;
   function getStatusNode(button) {
     var scope = button.closest(".audio-cluster, .phrase-item, .panel, .hero") || button.parentElement;
     if (!scope) {
@@ -24,7 +25,8 @@
   }
 
   function stopCurrentUtterance() {
-    if ("speechSynthesis" in window) {
+    playing = null;
+    if (window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
   }
@@ -36,14 +38,15 @@
 
     stopCurrentUtterance();
     var utterance = new SpeechSynthesisUtterance(text);
+    playing = utterance;
     utterance.lang = lang || "zh-CN";
-    utterance.rate = utterance.lang === "en-US" ? 0.95 : 0.82;
+    utterance.rate = button.hasAttribute("data-audio-slow") ? 0.58 : utterance.lang === "en-US" ? 0.95 : 0.82;
     utterance.pitch = 1;
     utterance.onend = function () {
-      if (button.dataset.audioText === text) setStatus(button, "Playback finished.");
+      if (playing === utterance && button.dataset.audioText === text) setStatus(button, "Playback finished.");
     };
     utterance.onerror = function (event) {
-      if (event.error !== "canceled" && event.error !== "interrupted" && button.dataset.audioText === text) {
+      if (playing === utterance && event.error !== "canceled" && event.error !== "interrupted" && button.dataset.audioText === text) {
         setStatus(button, "No audio available. Check that your device has a voice for this language.");
       }
     };

@@ -25,7 +25,10 @@
           <span class="eyebrow">Spaced practice</span>
           <h2>Review queue</h2>
           <p id="review-summary">Try your first deck. Cards you miss come back right away, and recalled cards return after a day.</p>
-          <a class="button" id="review-all" href="../flashcards/?deck=all&amp;due=1" hidden>Review all due</a>
+          <div class="button-row">
+            <a class="button" id="review-all" href="../flashcards/?deck=all&amp;due=1" hidden>Review all due</a>
+            <a class="button secondary" id="review-five" href="../flashcards/?deck=all&amp;due=1&amp;batch=5" hidden>Quick review · 5 cards</a>
+          </div>
           <div id="due-decks"></div>
           <details id="upcoming" hidden>
             <summary>Upcoming review days</summary>
