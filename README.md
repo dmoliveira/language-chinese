@@ -21,6 +21,7 @@ This repository currently includes:
 - Full decks resume in the same tab after a reload or deck change. **Undo rating** restores the last card and its previous review date, even at the end of a round.
 - A local [dashboard](site/dashboard/) with five checkable milestones and due-only reviews at 1, 3, 7, 14 and 30 days
 - Preview upcoming review days or practice all due cards together, oldest first. Mixed reviews load only the decks you need and keep each card’s original schedule. With a practice button focused, use **L** to listen, **R** to reveal, **1** or **2** to rate, and **U** to undo.
+- The dashboard updates when the next review comes due. If a deck fails to load during mixed practice, finish the available cards and retry the missing decks without repeating successful ratings.
 - GitHub Pages deployment workflow under `.github/workflows/`
 
 ## Preview the site

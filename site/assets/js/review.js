@@ -72,7 +72,7 @@
     byId("review-status").textContent = card
       ? `${total - queue.length} of ${total} learned · ${queue.length} left`
       : total ? `Round complete! You recalled all ${total} cards.` : deck.value === "all" ? "Nothing due right now." : "Nothing due in this deck.";
-    byId("restart").textContent = deck.value === "all" ? "Practice greetings" : due.checked ? "Open full deck" : "Review again";
+    byId("restart").textContent = loadFailed ? "Retry missing decks" : deck.value === "all" ? "Practice greetings" : due.checked ? "Open full deck" : "Review again";
     undo.hidden = !lastRating;
     reset.hidden = due.checked || !card || !rounds.get(roundKey());
     byId("prompt").hidden = !card;
@@ -106,7 +106,9 @@
       pinyin: item.pinyin ?? item.back_pinyin,
       english: item.english ?? item.back_english,
     }));
-    if (!cards.length || cards.some(card => !card.hanzi || !card.pinyin || !card.english)) {
+    if (!cards.length || cards.some(card => [card.hanzi, card.pinyin, card.english].some(
+      value => typeof value !== "string" || !value.trim()
+    )) || new Set(cards.map(card => card.hanzi)).size !== cards.length) {
       throw new Error("Incomplete deck");
     }
     cache.set(id, cards);
@@ -115,6 +117,7 @@
   async function start(focus = false) {
     request?.abort();
     loadFailed = false;
+    byId("missing-decks").hidden = true;
     lastRating = null;
     undo.hidden = reset.hidden = true;
     window.speechSynthesis?.cancel();
@@ -126,29 +129,34 @@
     if (mixed) due.checked = true;
     // Only fetch decks on the due list, using the published download list as an allowlist.
     const scheduled = mixed ? studyProgress.dueCards().filter(card => titles.has(card.deck)) : [];
-    const ids = mixed ? new Set(scheduled.map(card => card.deck)) : [id];
+    const ids = mixed ? [...new Set(scheduled.map(card => card.deck))] : [id];
     byId("prompt").hidden = byId("restart").hidden = byId("again").hidden = byId("known").hidden = true;
     byId("mastered").value = 0;
     byId("review-status").textContent = "Loading cards…";
-    try {
-      await Promise.all(Array.from(ids, name => loadDeck(name, controller.signal)));
-    } catch {
-      if (controller.signal.aborted) return;
-      loadFailed = true;
+    const loads = await Promise.allSettled(ids.map(name => loadDeck(name, controller.signal)));
+    if (controller.signal.aborted) return;
+    const missing = ids.filter((_, i) => loads[i].status === "rejected");
+    loadFailed = missing.length > 0;
+    if (loadFailed && missing.length === ids.length) {
       byId("review-status").textContent = "Couldn’t load this deck. Retry or use the downloads below.";
       byId("restart").textContent = "Retry";
       byId("restart").hidden = false;
       downloads.open = true;
+      if (focus) byId("restart").focus();
       return;
     }
-    if (controller.signal.aborted) return;
+    if (loadFailed) {
+      byId("missing-decks").hidden = false;
+      byId("missing-decks").textContent = `Unavailable: ${missing.map(name => titles.get(name)).join(", ")}. Review the available cards now, then retry the missing decks.`;
+    }
     const cards = mixed
-      ? scheduled.map(item => cache.get(item.deck).find(card => card.hanzi === item.hanzi)).filter(Boolean)
+      ? scheduled.map(item => cache.get(item.deck)?.find(card => card.hanzi === item.hanzi)).filter(Boolean)
       : cache.get(id);
     const restored = !due.checked && savedQueue(cards);
     queue = restored || cards.filter(card => !due.checked || studyProgress.isDue(card.deck, card.hanzi));
     total = due.checked ? queue.length : cards.length;
     showCard(focus);
+    if (!queue.length && loadFailed) byId("review-status").textContent = "No other cards are due.";
     if (restored) byId("review-status").prepend("Resumed · ");
   }
 

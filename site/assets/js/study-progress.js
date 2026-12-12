@@ -87,12 +87,22 @@
   const summary = document.querySelector("#review-summary");
   const list = document.querySelector("#due-decks");
   const intro = summary.textContent;
+  const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
+  let wakeUp;
   function renderDashboard() {
+    clearTimeout(wakeUp);
     for (const task of tasks) task.checked = milestones.has(task.value);
     updateTasks();
-    list.replaceChildren();
+    const active = document.activeElement;
+    const focusedDeck = list.contains(active) ? active.dataset.deck : null;
+    const now = Date.now();
     const cards = [...records.values()].sort(byDate);
-    const due = cards.filter(dueNow);
+    const due = cards.filter(card => card.due <= now);
+    const next = cards[due.length];
+    if (next && !document.hidden) {
+      // Wake once when the next card is due, even if the dashboard stays open.
+      wakeUp = setTimeout(renderDashboard, Math.min(next.due - now, 2147483647));
+    }
     const reviewAll = document.querySelector("#review-all");
     reviewAll.hidden = !due.length;
     reviewAll.textContent = `Review all due (${due.length})`;
@@ -100,8 +110,10 @@
     if (cards.length && !due.length) summary.textContent += ` · Next review: ${new Date(cards[0].due).toLocaleString()}`;
     const groups = new Map();
     for (const card of due) groups.set(card.deck, (groups.get(card.deck) || 0) + 1);
+    list.replaceChildren();
     for (const [deck, count] of groups) {
       const link = document.createElement("a");
+      link.dataset.deck = deck;
       link.href = `../flashcards/?deck=${encodeURIComponent(deck)}&due=1`;
       link.textContent = `${deck.replace(/-core-set$/, "").replaceAll("-", " ")} · ${count} due →`;
       list.append(link);
@@ -109,10 +121,15 @@
     const upcoming = document.querySelector("#upcoming");
     const dates = new Map();
     for (const card of cards.slice(due.length)) {
-      const day = new Date(card.due).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      const day = dateFormat.format(card.due);
       dates.set(day, (dates.get(day) || 0) + 1);
     }
     upcoming.hidden = !dates.size;
+    if (focusedDeck || (active === reviewAll && reviewAll.hidden) || (upcoming.contains(active) && upcoming.hidden)) {
+      const target = [...list.children].find(link => link.dataset.deck === focusedDeck)
+        || (reviewAll.hidden ? document.querySelector('a.button[href="../flashcards/"]') : reviewAll);
+      target.focus({ preventScroll: true });
+    }
     upcoming.querySelector("ul").replaceChildren(...[...dates].slice(0, 5).map(([day, count]) => {
       const item = document.createElement("li");
       item.textContent = `${day} · ${count} ${count === 1 ? "card" : "cards"}`;
@@ -121,6 +138,7 @@
   }
   renderDashboard();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) renderDashboard();
+    if (document.hidden) clearTimeout(wakeUp);
+    else renderDashboard();
   });
 })();
