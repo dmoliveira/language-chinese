@@ -35,6 +35,7 @@
           <p id="review-status" role="status"></p>
           <progress id="mastered" aria-label="Cards learned" value="0" max="1"></progress>
           <div class="review-prompt" id="prompt" hidden>
+            <p class="eyebrow" id="source-deck" hidden></p>
             <strong lang="zh-Hans" id="hanzi"></strong>
             <p id="cue" hidden></p>
             <div id="answer" aria-live="polite" hidden>
@@ -55,6 +56,7 @@
             <button class="button secondary" type="button" id="reset-round" hidden>Start round over</button>
             <a class="button secondary" href="../dashboard/">Dashboard</a>
           </div>
+          <p class="review-keys muted">On a card: <kbd>L</kbd> listen · <kbd>R</kbd> reveal · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>U</kbd> undo</p>
           <p class="muted" id="storage-note" role="status">Full rounds resume in this tab. Starting over keeps your review dates.</p>
         </section>
         <details class="panel section" open id="downloads">

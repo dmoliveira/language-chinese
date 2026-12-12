@@ -256,7 +256,11 @@ main:not(.site-shell) .site-header {
 #due-decks a { display: block; padding: .75rem; margin: .5rem 0; background: var(--surface-alt); border-radius: .65rem; font-weight: 650; }
 #due-decks a::first-letter { text-transform: uppercase; }
 .review #cue { font-size: 1.35rem; margin: .2rem; font-weight: 600; }
-.review #storage-note { text-align: center; font-size: .87rem; }
+.review #storage-note, .review-keys { text-align: center; font-size: .87rem; }
+.review-keys kbd { font-weight: 700; color: var(--accent-strong); }
+#upcoming { margin-top: 1rem; }
+#upcoming summary { cursor: pointer; font-weight: 650; }
+#review-all[hidden] { display: none; }
 .review [hidden] { display: none !important; }
 @media (max-width: 560px) { .deck-options { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 760px) {

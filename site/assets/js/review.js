@@ -15,11 +15,16 @@
   let total = 0;
   let request;
   let lastRating;
+  let loadFailed = false;
+  const titles = new Map();
 
   for (const link of downloads.querySelectorAll('a[href$=".json"]')) {
     const title = link.parentElement.firstChild.textContent.split(" ·")[0];
-    deck.add(new Option(title, link.getAttribute("href").slice(0, -5)));
+    const id = link.getAttribute("href").slice(0, -5);
+    titles.set(id, title);
+    deck.add(new Option(title, id));
   }
+  deck.add(new Option("All due cards · mixed decks", "all"));
   const initial = params.get("deck");
   if (Array.from(deck.options).some(option => option.value === initial)) deck.value = initial;
   byId("practice").hidden = false;
@@ -66,8 +71,8 @@
     byId("mastered").value = total - queue.length;
     byId("review-status").textContent = card
       ? `${total - queue.length} of ${total} learned · ${queue.length} left`
-      : total ? `Round complete! You recalled all ${total} cards.` : "Nothing due in this deck.";
-    byId("restart").textContent = due.checked ? "Open full deck" : "Review again";
+      : total ? `Round complete! You recalled all ${total} cards.` : deck.value === "all" ? "Nothing due right now." : "Nothing due in this deck.";
+    byId("restart").textContent = deck.value === "all" ? "Practice greetings" : due.checked ? "Open full deck" : "Review again";
     undo.hidden = !lastRating;
     reset.hidden = due.checked || !card || !rounds.get(roundKey());
     byId("prompt").hidden = !card;
@@ -76,6 +81,8 @@
     byId("reveal").hidden = false;
     document.querySelector("[data-audio-status]").textContent = "";
     if (card) {
+      byId("source-deck").hidden = deck.value !== "all";
+      byId("source-deck").textContent = titles.get(card.deck);
       byId("hanzi").textContent = card.hanzi;
       byId("hanzi").hidden = direction.value !== "hanzi";
       byId("cue").hidden = direction.value === "hanzi";
@@ -88,34 +95,46 @@
     if (focus) byId(card ? direction.value === "listen" ? "listen" : "reveal" : "restart").focus();
   }
 
+  async function loadDeck(id, signal) {
+    if (cache.has(id)) return;
+    const response = await fetch(`${id}.json`, { signal });
+    if (!response.ok) throw new Error("Deck unavailable");
+    const data = await response.json();
+    const cards = data.map(item => ({
+      deck: id,
+      hanzi: item.hanzi ?? item.front,
+      pinyin: item.pinyin ?? item.back_pinyin,
+      english: item.english ?? item.back_english,
+    }));
+    if (!cards.length || cards.some(card => !card.hanzi || !card.pinyin || !card.english)) {
+      throw new Error("Incomplete deck");
+    }
+    cache.set(id, cards);
+  }
+
   async function start(focus = false) {
     request?.abort();
+    loadFailed = false;
     lastRating = null;
     undo.hidden = reset.hidden = true;
     window.speechSynthesis?.cancel();
     const controller = new AbortController();
     request = controller;
     const id = deck.value;
+    const mixed = id === "all";
+    due.disabled = mixed;
+    if (mixed) due.checked = true;
+    // Only fetch decks on the due list, using the published download list as an allowlist.
+    const scheduled = mixed ? studyProgress.dueCards().filter(card => titles.has(card.deck)) : [];
+    const ids = mixed ? new Set(scheduled.map(card => card.deck)) : [id];
     byId("prompt").hidden = byId("restart").hidden = byId("again").hidden = byId("known").hidden = true;
     byId("mastered").value = 0;
     byId("review-status").textContent = "Loading cards…";
     try {
-      if (!cache.has(id)) {
-        const response = await fetch(`${id}.json`, { signal: controller.signal });
-        if (!response.ok) throw new Error("Deck unavailable");
-        const data = await response.json();
-        const cards = data.map(item => ({
-          hanzi: item.hanzi ?? item.front,
-          pinyin: item.pinyin ?? item.back_pinyin,
-          english: item.english ?? item.back_english,
-        }));
-        if (!cards.length || cards.some(card => !card.hanzi || !card.pinyin || !card.english)) {
-          throw new Error("Incomplete deck");
-        }
-        cache.set(id, cards);
-      }
+      await Promise.all(Array.from(ids, name => loadDeck(name, controller.signal)));
     } catch {
       if (controller.signal.aborted) return;
+      loadFailed = true;
       byId("review-status").textContent = "Couldn’t load this deck. Retry or use the downloads below.";
       byId("restart").textContent = "Retry";
       byId("restart").hidden = false;
@@ -123,9 +142,11 @@
       return;
     }
     if (controller.signal.aborted) return;
-    const cards = cache.get(id);
+    const cards = mixed
+      ? scheduled.map(item => cache.get(item.deck).find(card => card.hanzi === item.hanzi)).filter(Boolean)
+      : cache.get(id);
     const restored = !due.checked && savedQueue(cards);
-    queue = restored || cards.filter(card => !due.checked || studyProgress.isDue(id, card.hanzi));
+    queue = restored || cards.filter(card => !due.checked || studyProgress.isDue(card.deck, card.hanzi));
     total = due.checked ? queue.length : cards.length;
     showCard(focus);
     if (restored) byId("review-status").prepend("Resumed · ");
@@ -140,7 +161,11 @@
     else url.searchParams.set("prompt", direction.value);
     history.replaceState(history.state, "", url);
   }
-  for (const control of [deck, due]) control.addEventListener("change", () => { syncUrl(); start(); });
+  for (const control of [deck, due]) control.addEventListener("change", () => {
+    if (control === deck && due.disabled) due.checked = false;
+    start();
+    syncUrl();
+  });
   direction.addEventListener("change", () => { syncUrl(); if (!byId("prompt").hidden) showCard(false); });
   byId("reveal").addEventListener("click", () => {
     byId("reveal").hidden = true;
@@ -150,7 +175,7 @@
     byId("again").focus();
   });
   function rate(correct) {
-    lastRating = { queue: [...queue], revert: studyProgress.rate(deck.value, queue[0].hanzi, correct) };
+    lastRating = { queue: [...queue], revert: studyProgress.rate(queue[0].deck, queue[0].hanzi, correct) };
     const rated = queue.shift();
     if (!correct) queue.push(rated);
     rememberRound();
@@ -174,9 +199,19 @@
     showCard(true);
   });
   byId("restart").addEventListener("click", () => {
-    if (cache.has(deck.value)) due.checked = false;
+    if (!loadFailed) {
+      if (deck.value === "all") deck.selectedIndex = 0;
+      due.checked = false;
+    }
     syncUrl();
     start(true);
+  });
+  byId("practice").addEventListener("keydown", event => {
+    if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.target.tagName !== "BUTTON") return;
+    const id = { l: "listen", r: "reveal", 1: "again", 2: "known", u: "undo" }[event.key.toLowerCase()];
+    if (!id || byId(id).closest("[hidden]")) return;
+    event.preventDefault();
+    byId(id).click();
   });
   start();
 })();

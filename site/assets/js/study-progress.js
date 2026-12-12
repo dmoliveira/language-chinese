@@ -50,8 +50,10 @@
   }
 
   const dueNow = card => card.due <= Date.now();
+  const byDate = (a, b) => a.due - b.due;
   window.studyProgress = {
     rate,
+    dueCards: () => [...records.values()].filter(dueNow).sort(byDate),
     isDue: (deck, hanzi) => {
       const card = records.get(`${deck}:${hanzi}`);
       return card && dueNow(card);
@@ -89,8 +91,11 @@
     for (const task of tasks) task.checked = milestones.has(task.value);
     updateTasks();
     list.replaceChildren();
-    const cards = [...records.values()].sort((a, b) => a.due - b.due);
+    const cards = [...records.values()].sort(byDate);
     const due = cards.filter(dueNow);
+    const reviewAll = document.querySelector("#review-all");
+    reviewAll.hidden = !due.length;
+    reviewAll.textContent = `Review all due (${due.length})`;
     summary.textContent = cards.length ? `${cards.length} cards practiced · ${due.length} due now` : intro;
     if (cards.length && !due.length) summary.textContent += ` · Next review: ${new Date(cards[0].due).toLocaleString()}`;
     const groups = new Map();
@@ -101,6 +106,18 @@
       link.textContent = `${deck.replace(/-core-set$/, "").replaceAll("-", " ")} · ${count} due →`;
       list.append(link);
     }
+    const upcoming = document.querySelector("#upcoming");
+    const dates = new Map();
+    for (const card of cards.slice(due.length)) {
+      const day = new Date(card.due).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      dates.set(day, (dates.get(day) || 0) + 1);
+    }
+    upcoming.hidden = !dates.size;
+    upcoming.querySelector("ul").replaceChildren(...[...dates].slice(0, 5).map(([day, count]) => {
+      const item = document.createElement("li");
+      item.textContent = `${day} · ${count} ${count === 1 ? "card" : "cards"}`;
+      return item;
+    }));
   }
   renderDashboard();
   document.addEventListener("visibilitychange", () => {
