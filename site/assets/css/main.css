@@ -241,6 +241,13 @@ main:not(.site-shell) .site-header {
 .review-prompt { margin: 1rem 0; padding: 1.5rem .8rem; background: linear-gradient(125deg, #e0ecff, #e5f8f4); border-radius: 1rem; }
 .review .button-row { justify-content: center; margin-top: .9rem; }
 .review .pinyin-line { font-size: 1.4rem; margin: .6rem 0 0; }
+#spelling { margin: .85rem auto 0; max-width: 28rem; }
+#spelling label { font-weight: 700; }
+#tone-tip { font-size: .94rem; margin: .3rem 0; }
+#attempt { min-width: 0; flex: 1 1 12rem; width: 100%; border: 1px solid var(--accent-strong); border-radius: .6rem; padding: .65rem; font: inherit; }
+#attempt[aria-invalid] { border: 2px solid #962c10; }
+#feedback { font-weight: 650; margin: .7rem 0; }
+#feedback:empty { margin: 0; }
 .review .english-line { font-size: 1.18rem; margin: .2rem 0; }
 .review progress { width: 100%; accent-color: var(--success); }
 .review #review-status { text-align: center; color: var(--muted); margin: .7rem 0 .15rem; }

@@ -18,6 +18,7 @@ This repository currently includes:
 - starter Level 0 curriculum content under `content/`
 - a static study site with beginner routes, a dashboard, printable review materials, and self-checks under `site/`
 - [interactive flashcards](site/flashcards/) with ten decks, Chinese, English or listening prompts, retry rounds and JSON/CSV downloads
+- Choose **Type pinyin** to practice spelling and tones. Enter `nǐ hǎo` or `ni3hao3` and press Enter for feedback. Neutral tones can be unmarked or use 5. Checking an answer never changes your schedule until you rate the card.
 - Full decks resume in the same tab after a reload or deck change. **Undo rating** restores the last card and its previous review date, even at the end of a round.
 - A local [dashboard](site/dashboard/) with five checkable milestones and due-only reviews at 1, 3, 7, 14 and 30 days
 - Preview upcoming review days or practice all due cards together, oldest first. Mixed reviews load only the decks you need and keep each card’s original schedule. With a practice button focused, use **L** to listen, **R** to reveal, **1** or **2** to rate, and **U** to undo.

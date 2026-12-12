@@ -4,13 +4,16 @@
   const downloads = byId("downloads");
   const cache = new Map();
   const direction = byId("direction");
+  const spelling = byId("spelling");
+  const attempt = byId("attempt");
+  const feedback = byId("feedback");
   const due = byId("due");
   const undo = byId("undo");
   const reset = byId("reset-round");
   const rounds = new Map();
   const params = new URLSearchParams(location.search);
   due.checked = params.get("due") === "1";
-  if (["english", "listen"].includes(params.get("prompt"))) direction.value = params.get("prompt");
+  if (["english", "listen", "pinyin"].includes(params.get("prompt"))) direction.value = params.get("prompt");
   let queue = [];
   let total = 0;
   let request;
@@ -64,6 +67,21 @@
     return pending.every(Boolean) ? pending : null;
   }
 
+  const tones = ["", "\u0304", "\u0301", "\u030c", "\u0300", ""];
+  function normalizePinyin(value) {
+    // Tone numbers end a syllable. Mark a/e first, then the o of ou,
+    // otherwise the last vowel (including iu and ui).
+    return value.normalize("NFKC").toLowerCase().replace(/u:|v/g, "ü")
+      .replace(/([a-zü]+)([0-5])/g, (match, syllable, tone) => {
+        let i = syllable.search(/[ae]|ou/);
+        if (i < 0) i = syllable.search(/[iouü](?!.*[iouü])/);
+        if (i < 0) return match;
+        return syllable.slice(0, i + 1) + tones[tone] + syllable.slice(i + 1);
+      })
+      .replace(/[\s.,!?…'’。，！？-]/gu, "").normalize("NFC");
+  }
+  const withoutTones = value => value.normalize("NFD").replace(/[\u0300\u0301\u0304\u030c]/g, "");
+
   function showCard(focus) {
     window.speechSynthesis?.cancel();
     const card = queue[0];
@@ -79,20 +97,24 @@
     byId("restart").hidden = Boolean(card);
     byId("again").hidden = byId("known").hidden = byId("answer").hidden = true;
     byId("reveal").hidden = false;
+    const typing = direction.value === "pinyin";
+    spelling.hidden = !typing;
+    attempt.value = feedback.textContent = "";
+    attempt.removeAttribute("aria-invalid");
     document.querySelector("[data-audio-status]").textContent = "";
     if (card) {
       byId("source-deck").hidden = deck.value !== "all";
       byId("source-deck").textContent = titles.get(card.deck);
       byId("hanzi").textContent = card.hanzi;
-      byId("hanzi").hidden = direction.value !== "hanzi";
-      byId("cue").hidden = direction.value === "hanzi";
+      byId("hanzi").hidden = direction.value !== "hanzi" && !typing;
+      byId("cue").hidden = !byId("hanzi").hidden;
       byId("cue").textContent = direction.value === "listen" ? "Listen, then repeat what you hear." : card.english;
       byId("english").hidden = direction.value === "english";
       byId("listen").dataset.audioText = card.hanzi;
       byId("pinyin").textContent = card.pinyin;
       byId("english").textContent = card.english;
     }
-    if (focus) byId(card ? direction.value === "listen" ? "listen" : "reveal" : "restart").focus();
+    if (focus) byId(!card ? "restart" : typing ? "attempt" : direction.value === "listen" ? "listen" : "reveal").focus();
   }
 
   async function loadDeck(id, signal) {
@@ -111,6 +133,7 @@
     )) || new Set(cards.map(card => card.hanzi)).size !== cards.length) {
       throw new Error("Incomplete deck");
     }
+    for (const card of cards) card.spelling = normalizePinyin(card.pinyin);
     cache.set(id, cards);
   }
 
@@ -174,13 +197,31 @@
     start();
     syncUrl();
   });
-  direction.addEventListener("change", () => { syncUrl(); if (!byId("prompt").hidden) showCard(false); });
-  byId("reveal").addEventListener("click", () => {
+  direction.addEventListener("change", () => { syncUrl(); if (!byId("prompt").hidden) showCard(direction.value === "pinyin"); });
+  function reveal(matched) {
+    spelling.hidden = true;
+    feedback.textContent = matched ? "Correct spelling and tones. Choose a rating." : "";
     byId("reveal").hidden = true;
     byId("hanzi").hidden = false;
     if (direction.value === "listen") byId("cue").hidden = true;
     byId("again").hidden = byId("known").hidden = byId("answer").hidden = false;
-    byId("again").focus();
+    byId(matched ? "known" : "again").focus();
+  }
+  byId("reveal").addEventListener("click", () => reveal(false));
+  attempt.addEventListener("input", () => {
+    attempt.removeAttribute("aria-invalid");
+    feedback.textContent = "";
+  });
+  spelling.addEventListener("submit", event => {
+    event.preventDefault();
+    if (spelling.hidden || byId("prompt").hidden) return;
+    const actual = normalizePinyin(attempt.value);
+    const expected = queue[0].spelling;
+    if (actual === expected) return reveal(true);
+    const tonesOnly = withoutTones(actual) === withoutTones(expected);
+    attempt.setAttribute("aria-invalid", "true");
+    feedback.textContent = tonesOnly ? "The letters match. Check the tones and try again." : "Check the spelling or listen again.";
+    attempt.focus();
   });
   function rate(correct) {
     lastRating = { queue: [...queue], revert: studyProgress.rate(queue[0].deck, queue[0].hanzi, correct) };
