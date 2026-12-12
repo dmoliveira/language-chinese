@@ -8,6 +8,7 @@
     <title>Mandarin flashcards | Language Chinese</title>
     <link rel="stylesheet" href="../assets/css/main.css">
     <script defer src="../assets/js/audio-tools.js"></script>
+    <script defer src="../assets/js/study-progress.js"></script>
     <script defer src="../assets/js/review.js"></script>
   </head>
   <body>
@@ -24,14 +25,18 @@
       </header>
       <div class="review">
         <h1 class="page-title">Mandarin flashcards</h1>
-        <p class="lede">Say the phrase aloud, then check the pinyin and meaning. Choose “Again” to see a card later in this round.</p>
+        <p class="lede">Say the phrase aloud. Choose “Again” to repeat it or “Got it” to schedule your next review.</p>
         <section class="panel section" aria-label="Practice" id="practice" hidden>
-          <label for="deck"><strong>Deck</strong></label>
-          <select id="deck"></select>
+          <div class="deck-options">
+            <label>Deck<select id="deck"></select></label>
+            <label>Prompt<select id="direction"><option value="hanzi">Chinese</option><option value="english">English</option><option value="listen">Listening</option></select></label>
+          </div>
+          <label class="review-filter"><input type="checkbox" id="due"> Due cards only</label>
           <p id="review-status" role="status"></p>
           <progress id="mastered" aria-label="Cards learned" value="0" max="1"></progress>
           <div class="review-prompt" id="prompt" hidden>
             <strong lang="zh-Hans" id="hanzi"></strong>
+            <p id="cue" hidden></p>
             <div id="answer" aria-live="polite" hidden>
               <p class="pinyin-line" id="pinyin" lang="zh-Latn"></p>
               <p class="english-line" id="english"></p>
@@ -46,7 +51,9 @@
             <button class="button secondary" type="button" id="again" aria-describedby="answer" hidden>Again</button>
             <button class="button" type="button" id="known" hidden>Got it</button>
             <button class="button" type="button" id="restart" hidden>Review again</button>
+            <a class="button secondary" href="../dashboard/">Dashboard</a>
           </div>
+          <p class="muted" id="storage-note" role="status">Reviews are saved on this browser.</p>
         </section>
         <details class="panel section" open id="downloads">
           <summary>Deck downloads · JSON and CSV</summary>

@@ -1,0 +1,99 @@
+(() => {
+  const key = "mandarin-study-v1";
+  const intervals = [1, 3, 7, 14, 30];
+  const records = new Map();
+  const milestones = new Set();
+  const tasks = Array.from(document.querySelectorAll("#milestones input"));
+  function load() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key)); } catch { return; }
+    records.clear();
+    milestones.clear();
+    for (const card of Array.isArray(saved?.cards) ? saved.cards : []) {
+      if (typeof card?.deck !== "string" || !/^[a-z0-9-]+$/.test(card.deck) || typeof card.hanzi !== "string" ||
+          !Number.isInteger(card.level) || card.level < -1 || card.level >= intervals.length ||
+          !Number.isSafeInteger(card.due) || !Number.isFinite(new Date(card.due).getTime())) continue;
+      records.set(`${card.deck}:${card.hanzi}`, card);
+    }
+    for (const id of Array.isArray(saved?.milestones) ? saved.milestones : []) milestones.add(id);
+  }
+  load();
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify({ cards: [...records.values()], milestones: [...milestones] }));
+    } catch {
+      document.querySelector("#storage-note").textContent = "Storage unavailable. Progress lasts until you leave this page.";
+    }
+  }
+
+  function rate(deck, hanzi, correct) {
+    const id = `${deck}:${hanzi}`;
+    const prior = records.get(id);
+    const now = Date.now();
+    // Extra practice before a due date must not skip intervals.
+    if (correct && prior?.due > now) return;
+    const level = correct ? Math.min((prior?.level ?? -1) + 1, intervals.length - 1) : -1;
+    const due = new Date(now);
+    if (correct) due.setDate(due.getDate() + intervals[level]);
+    records.set(id, { deck, hanzi, level, due: due.getTime() });
+    save();
+  }
+
+  const dueNow = card => card.due <= Date.now();
+  window.studyProgress = {
+    rate,
+    isDue: (deck, hanzi) => {
+      const card = records.get(`${deck}:${hanzi}`);
+      return card && dueNow(card);
+    }
+  };
+
+  window.addEventListener("storage", event => {
+    if (event.key !== key && event.key !== null) return;
+    load();
+    if (tasks.length) renderDashboard();
+  });
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    load();
+    if (tasks.length) renderDashboard();
+  });
+  if (!tasks.length) return;
+  function updateTasks() {
+    const count = tasks.filter(task => task.checked).length;
+    document.querySelector("#task-progress").value = count;
+    document.querySelector("#task-count").textContent = `${count} of ${tasks.length} complete`;
+  }
+  for (const task of tasks) {
+    task.onchange = () => {
+      if (task.checked) milestones.add(task.value);
+      else milestones.delete(task.value);
+      save();
+      updateTasks();
+    };
+  }
+  const summary = document.querySelector("#review-summary");
+  const list = document.querySelector("#due-decks");
+  const intro = summary.textContent;
+  function renderDashboard() {
+    for (const task of tasks) task.checked = milestones.has(task.value);
+    updateTasks();
+    list.replaceChildren();
+    const cards = [...records.values()].sort((a, b) => a.due - b.due);
+    const due = cards.filter(dueNow);
+    summary.textContent = cards.length ? `${cards.length} cards practiced · ${due.length} due now` : intro;
+    if (cards.length && !due.length) summary.textContent += ` · Next review: ${new Date(cards[0].due).toLocaleString()}`;
+    const groups = new Map();
+    for (const card of due) groups.set(card.deck, (groups.get(card.deck) || 0) + 1);
+    for (const [deck, count] of groups) {
+      const link = document.createElement("a");
+      link.href = `../flashcards/?deck=${encodeURIComponent(deck)}&due=1`;
+      link.textContent = `${deck.replace(/-core-set$/, "").replaceAll("-", " ")} · ${count} due →`;
+      list.append(link);
+    }
+  }
+  renderDashboard();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) renderDashboard();
+  });
+})();
