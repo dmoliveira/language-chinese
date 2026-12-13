@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --bg: #f5f7fb;
+  --bg: #f8f6f0;
   --surface: #ffffff;
-  --surface-alt: #eef4ff;
-  --border: #d7deee;
-  --text: #1e293b;
-  --muted: #52607a;
-  --accent: #1d4ed8;
-  --accent-soft: #dbeafe;
-  --accent-strong: #0f172a;
+  --surface-alt: #eff5ef;
+  --border: #d6e0da;
+  --text: #102e30;
+  --muted: #465e5e;
+  --accent: #09655e;
+  --accent-soft: #ddf0e8;
+  --accent-strong: #132f32;
   --success: #0f766e;
   --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
   --radius: 18px;
@@ -586,4 +586,38 @@ main:not(.site-shell) .site-header {
   .site-shell {
     width: min(1120px, calc(100% - 1rem));
   }
+}
+
+.site-header .site-brand { letter-spacing: -.03em; font-size: 1.27rem; }
+.site-brand small { letter-spacing: 0; }
+.site-nav a { border-radius: .6rem; min-height: 42px; display: inline-flex; align-items: center; }
+.site-shell .study-intro {
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  grid-template-columns: 1.5fr minmax(15rem, .77fr);
+  background: linear-gradient(90deg, #072329f5 0%, #072329d9 42%, #0723290a 85%),
+    url("../language-chinese.webp") center / cover;
+  border: 0; border-radius: 1.6rem;
+}
+.study-intro h1 { color: #fff9ed; font: 500 clamp(2.75rem, 5.5vw, 4.6rem)/1.02 Georgia, serif; letter-spacing: -.05em; margin-block: .3em; text-wrap: balance; }
+.study-intro > div > p { color: #edf6f3; max-width: 43ch; line-height: 1.65; }
+.study-intro > div .eyebrow { color: #ffce99; background: none; padding: 0; letter-spacing: .12em; }
+.study-intro .button { background: #ffe1b9; color: #162e2d; border-color: #ffe1b9; min-height: 46px; }
+.study-intro .button.secondary { color: white; background: #143633e6; border-color: #bbd2cb; }
+.study-intro .button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.study-intro .phrase-demo { border: 0; background: #fffaf1; border-radius: 1.2rem; box-shadow: 0 16px 36px #04232940; padding: 1.25rem; }
+.phrase-demo strong { color: #9a3627; font-family: "Songti SC", "Noto Serif CJK SC", serif; font-size: clamp(3.5rem, 6vw, 5rem); }
+.phrase-demo .audio-button { background: #09655e; color: white; border: none; min-height: 44px; padding-inline: 1.1rem; }
+.study-intro + .grid .card { display: flex; flex-direction: column; box-shadow: 0 4px 14px #1a473608; }
+.study-intro + .grid .card a { margin-top: auto; font-weight: 650; text-underline-offset: .22em; }
+.study-intro + .grid .card:focus-within, .study-intro + .grid .card:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid #cc672b; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .site-shell .study-intro {
+    grid-template-columns: minmax(0,1fr);
+    background: linear-gradient(#0526280a, #082b2f 9.5rem), url("../language-chinese.webp") center top / 100% auto no-repeat, #082b2f;
+    padding-top: 8.5rem;
+  }
+  .study-intro h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .study-intro .button { flex: 1 1 auto; padding-inline: .65rem; }
+  .site-header .site-nav a { padding: .45rem .7rem; }
 }
