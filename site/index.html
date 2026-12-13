@@ -9,6 +9,7 @@
     <meta name="description" content="Start learning Mandarin with pinyin, spoken examples and free flashcards. Practice everyday conversations or explore Chinese for software and AI.">
     <link rel="stylesheet" href="assets/css/main.css">
     <script defer src="assets/js/audio-tools.js"></script>
+    <script defer src="assets/js/first-phrases.js"></script>
   </head>
   <body>
     <main class="site-shell">
@@ -29,19 +30,27 @@
         <div>
           <span class="eyebrow">Mandarin for beginners</span>
           <h1>Start with a simple hello.</h1>
-          <p>Listen to the tones, say your name and build up to a conversation. Each lesson pairs Chinese characters with pinyin and English.</p>
+          <p>Try five everyday phrases. Follow the pinyin, listen at your own pace and repeat each one aloud.</p>
           <div class="button-row">
             <a class="button" href="start-here/">Start learning</a>
             <a class="button secondary" href="flashcards/">Practice cards</a>
           </div>
         </div>
         <article class="phrase-demo">
-          <span class="eyebrow">Your first greeting</span>
-          <strong lang="zh-Hans">你好</strong>
-          <span class="pinyin-line" lang="zh-Latn">nǐ hǎo</span>
-          <p>Hello</p>
+          <div aria-live="polite" aria-atomic="true">
+            <span class="eyebrow">Your first greeting</span>
+            <strong lang="zh-Hans">你好</strong>
+            <span class="pinyin-line" lang="zh-Latn">nǐ hǎo</span>
+            <p>Hello</p>
+          </div>
           <button class="audio-button" type="button" data-audio-text="你好">▶ Hear the phrase</button>
+          <button class="audio-button slow" type="button" data-audio-slow data-audio-text="你好">Slow</button>
           <p class="audio-status" data-audio-status role="status"></p>
+          <div class="phrase-turn" hidden>
+            <button type="button" aria-label="Previous phrase">←</button>
+            <span>1 / 5</span>
+            <button type="button" aria-label="Next phrase">→</button>
+          </div>
         </article>
       </section>
 

@@ -593,7 +593,7 @@ main:not(.site-shell) .site-header {
 .site-nav a { border-radius: .6rem; min-height: 42px; display: inline-flex; align-items: center; }
 .site-shell .study-intro {
   padding: clamp(1.25rem, 4vw, 3.5rem);
-  grid-template-columns: 1.5fr minmax(15rem, .77fr);
+  grid-template-columns: 1.35fr minmax(18rem, .8fr);
   background: linear-gradient(90deg, #072329f5 0%, #072329d9 42%, #0723290a 85%),
     url("../language-chinese.webp") center / cover;
   border: 0; border-radius: 1.6rem;
@@ -605,7 +605,25 @@ main:not(.site-shell) .site-header {
 .study-intro .button.secondary { color: white; background: #143633e6; border-color: #bbd2cb; }
 .study-intro .button:hover { text-decoration: underline; text-underline-offset: .2em; }
 .study-intro .phrase-demo { border: 0; background: #fffaf1; border-radius: 1.2rem; box-shadow: 0 16px 36px #04232940; padding: 1.25rem; }
-.phrase-demo strong { color: #9a3627; font-family: "Songti SC", "Noto Serif CJK SC", serif; font-size: clamp(3.5rem, 6vw, 5rem); }
+.phrase-demo strong {
+  color: #9a3627; font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: clamp(3.15rem, 6vw, 5rem); margin: .8rem auto .3rem;
+  width: fit-content; padding-inline: .18em; line-height: 1.25;
+  background: repeating-linear-gradient(90deg, #a558341c 0 1px, transparent 1px 1em) center,
+              linear-gradient(transparent 49%, #a558341c 49% 50%, transparent 50%);
+  border-block: 1px solid #a5583429;
+}
+.phrase-demo .pinyin-line { font-size: 1.25rem; color: #135c57; }
+.phrase-demo .pinyin-line + p { margin: .2rem auto; }
+.phrase-demo .audio-button.slow { color: #09504c; background: #e1eee7; padding-inline: .85rem; }
+.phrase-turn:not([hidden]) { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #e7dfce; }
+.phrase-turn button { color: #114d48; border: 1px solid #ccdbd3; background: #fffef8; border-radius: 50%; width: 44px; height: 44px; font-size: 1.3rem; cursor: pointer; }
+.phrase-turn button:hover { background: #dfede7; }
+.phrase-turn span { color: #764834; letter-spacing: .15em; font-size: .82rem; font-weight: 700; }
+.study-intro + .grid .card h2::before { content: "声"; display: block; color: #9a3627; font: 500 2rem/1.4 "Songti SC",serif; margin-bottom: .5rem; }
+.study-intro + .grid .card:nth-child(2) h2::before { content: "学"; }
+.study-intro + .grid .card:nth-child(3) h2::before { content: "路"; }
+.study-intro + .grid .card:nth-child(4) h2::before { content: "习"; }
 .phrase-demo .audio-button { background: #09655e; color: white; border: none; min-height: 44px; padding-inline: 1.1rem; }
 .study-intro + .grid .card { display: flex; flex-direction: column; box-shadow: 0 4px 14px #1a473608; }
 .study-intro + .grid .card a { margin-top: auto; font-weight: 650; text-underline-offset: .22em; }
@@ -615,9 +633,15 @@ main:not(.site-shell) .site-header {
   .site-shell .study-intro {
     grid-template-columns: minmax(0,1fr);
     background: linear-gradient(#0526280a, #082b2f 9.5rem), url("../language-chinese.webp") center top / 100% auto no-repeat, #082b2f;
-    padding-top: 8.5rem;
+    padding: 5.25rem 1rem 1rem;
   }
   .study-intro h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
   .study-intro .button { flex: 1 1 auto; padding-inline: .65rem; }
   .site-header .site-nav a { padding: .45rem .7rem; }
+  .site-header:has(+ .study-intro) { gap: .6rem; margin-bottom: .9rem; }
+  .site-header:has(+ .study-intro) .site-nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 4px; scroll-snap-type: x proximity; }
+  .site-header:has(+ .study-intro) .site-nav a { flex: none; scroll-snap-align: start; }
+  .study-intro .phrase-demo { padding: .9rem .6rem; }
+  .study-intro .audio-button { padding-inline: .7rem; }
+  .study-intro > div > p { margin: .75rem 0 1rem; }
 }
